@@ -1,0 +1,5 @@
+# 第三档：深度伪装自动化浏览器（多引擎，按可用性自动选择）
+nodriver>=0.38          # 首选：纯 CDP、无 chromedriver、启动参数干净
+patchright>=1.49         # Playwright fork，修补 CDP 泄漏
+seleniumbase>=4.32       # UC 模式（undetected-chromedriver 血统）
+# camoufox[geoip]>=0.4   # 可选：Firefox 分支，底层指纹改写（体积大，按需自行安装）

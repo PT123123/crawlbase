@@ -1,0 +1,3 @@
+搜索：电烙铁 推荐
+读取笔记：还有比这个便捷好用的电烙铁吗？
+{"protocol": "xiaohongshu/1", "action": "research", "ok": false, "error": {"code": "RUNTIME_ERROR", "message": "eval 失败：ReferenceError: cid is not defined\n    at visit (<anonymous>:22:16)\n    at <anonymous>:31:48\n    at <anonymous>:71:3"}, "artifacts": {"database": "C:\\Users\\<USERNAME>\\Desktop\\crawlbase\\xiaohongshu\\data\\xiaohongshu.sqlite3", "run_id": "f561ee79915b407987244dc85ec510bb"}}

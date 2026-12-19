@@ -1,0 +1,4 @@
+# 第二档：真实浏览器 + 远程调试复用
+websocket-client>=1.8.0  # 极简 CDP 客户端（零 Playwright 依赖路径）
+requests>=2.32.0         # 读写 http://127.0.0.1:<port>/json 端点
+playwright>=1.45.0       # 可选后端：connect_over_cdp（缺失时自动降级到纯 CDP）

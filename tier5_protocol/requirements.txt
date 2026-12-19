@@ -1,0 +1,6 @@
+# 第五档：协议级抓取
+curl_cffi>=0.7.4         # 首选：TLS/JA3 指纹伪装（impersonate）
+tls-client>=1.0.1        # 备选：另一套 TLS 指纹实现（可选）
+requests>=2.32.0         # 兜底：无伪装直连
+httpx[http2]>=0.27.0     # HTTP/2 支持（可选）
+brotli>=1.1.0            # br 解压（可选）

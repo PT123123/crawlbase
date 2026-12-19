@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>低成本「Agent 控制安卓」硬件选型 · 小红书调研结论</title>
+<style>
+  :root{
+    color-scheme:dark;
+    --ink:#e8edf1;
+    --ink-2:#b4c1ca;
+    --ink-3:#8595a1;
+    --line:#27323b;
+    --bg:#0b0f13;
+    --card:#141b21;
+    --accent:#ff8a4c;
+    --accent-soft:#2a1a12;
+    --good:#2dd4bf;
+    --good-soft:#102723;
+    --warn:#fbbf24;
+    --warn-soft:#2a2410;
+    --bad:#fb7185;
+    --bad-soft:#2a1218;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(194,65,12,.16), transparent 60%),
+      radial-gradient(700px 380px at 0% 10%, rgba(15,118,110,.10), transparent 55%),
+      #101418;
+    color:#f5f2ec;
+    padding:64px 0 48px;
+    border-bottom:1px solid #1e262c;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:#c8beb2;border:1px solid #3a444d;border-radius:999px;
+    padding:5px 12px;margin-bottom:22px;
+  }
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:#ff8a4c;display:inline-block}
+  .hero h1{
+    font-size:clamp(30px,4.6vw,46px);
+    line-height:1.18;margin:0 0 18px;font-weight:800;letter-spacing:-.02em;
+    max-width:860px;
+  }
+  .hero h1 em{font-style:normal;color:#ff9a62}
+  .hero .lead{
+    font-size:17px;color:#c9d0d5;max-width:820px;margin:0 0 34px;
+  }
+  .hero .lead b{color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:920px}
+  .stat{
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:12px;padding:16px 18px;
+  }
+  .stat .n{font-size:30px;font-weight:800;line-height:1.1;color:#fff}
+  .stat .n small{font-size:13px;font-weight:500;color:#b8c1c7;margin-left:3px}
+  .stat .l{font-size:12.5px;color:#a9b3ba;margin-top:5px}
+  @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+  .sec-num{
+    font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent);
+    border:1px solid #5a3a26;background:var(--accent-soft);
+    border-radius:6px;padding:3px 8px;white-space:nowrap;
+  }
+  h2{font-size:clamp(22px,2.8vw,30px);line-height:1.3;margin:0;font-weight:800;letter-spacing:-.015em}
+  .sub{color:var(--ink-3);font-size:14.5px;margin:-12px 0 26px;max-width:820px}
+
+  /* verdict */
+  .verdict-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+  @media(max-width:860px){.verdict-grid{grid-template-columns:1fr}}
+  .verdict-main{
+    background:linear-gradient(180deg,#1a232b,#151c22);
+    border:1px solid #6b3a26;border-top:4px solid var(--accent);
+    border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow);
+  }
+  .verdict-main h3{margin:0 0 12px;font-size:19px}
+  .verdict-main p{margin:0 0 12px;color:var(--ink-2)}
+  .verdict-main p:last-child{margin-bottom:0}
+  .verdict-main strong{color:var(--accent)}
+  .side-note{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow);
+  }
+  .side-note h4{margin:0 0 10px;font-size:14px;letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase}
+  .side-note ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14.5px}
+  .side-note li{margin:7px 0}
+
+  /* insight compare */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.two-col{grid-template-columns:1fr}}
+  .route{
+    border:1px solid var(--line);border-radius:var(--radius);background:var(--card);
+    padding:22px;box-shadow:var(--shadow);
+  }
+  .route .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:999px;margin-bottom:12px}
+  .route.ios .tag{background:#1e2740;color:#a5b4fc}
+  .route.android .tag{background:var(--good-soft);color:var(--good)}
+  .route h3{margin:0 0 8px;font-size:18px}
+  .route p{margin:0 0 10px;font-size:14.5px;color:var(--ink-2)}
+  .route .k{color:var(--ink);font-weight:700}
+  .chain{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chain span{font-size:12.5px;background:#1b232b;border:1px solid var(--line);border-radius:8px;padding:4px 9px;color:var(--ink-2)}
+  .chain b{color:var(--ink)}
+
+  /* option cards */
+  .opts{display:grid;gap:16px}
+  .opt{
+    display:grid;grid-template-columns:64px 1fr 190px;gap:20px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .opt:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
+  .opt.pick:before{background:var(--accent)}
+  .opt.good:before{background:var(--good)}
+  .opt.no:before{background:var(--bad)}
+  @media(max-width:820px){.opt{grid-template-columns:1fr}.opt .rank{display:flex}}
+  .rank{
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;
+  }
+  .rank .big{font-size:26px;font-weight:800;line-height:1}
+  .rank .cap{font-size:11.5px;color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase}
+  .opt h3{margin:0 0 6px;font-size:18.5px}
+  .opt .price{font-size:13px;color:var(--accent);font-weight:700;margin-bottom:8px}
+  .opt p{margin:0 0 8px;font-size:14.5px;color:var(--ink-2)}
+  .opt .why{font-size:13.5px;color:var(--ink-3)}
+  .opt .why b{color:var(--ink-2)}
+  .badge{
+    display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;margin:2px 4px 2px 0;
+  }
+  .badge.ok{background:var(--good-soft);color:var(--good)}
+  .badge.warn{background:var(--warn-soft);color:var(--warn)}
+  .badge.bad{background:var(--bad-soft);color:var(--bad)}
+  .opt .meta{border-left:1px dashed var(--line);padding-left:16px}
+  @media(max-width:820px){.opt .meta{border-left:none;padding-left:0;border-top:1px dashed var(--line);padding-top:12px}}
+  .meta .row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:4px 0;color:var(--ink-3)}
+  .meta .row b{color:var(--ink);font-weight:700}
+
+  /* table */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#10171d;font-size:12px;letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase;font-weight:700;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  td b{color:var(--ink)}
+  .yes{color:var(--good);font-weight:700}
+  .no{color:var(--bad);font-weight:700}
+  .mid{color:var(--warn);font-weight:700}
+
+  /* cost bars */
+  .bars{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+  .bars h4{margin:0 0 16px;font-size:14px;color:var(--ink-2)}
+  .bar-row{display:grid;grid-template-columns:150px 1fr 88px;gap:12px;align-items:center;margin:10px 0;font-size:13px}
+  .bar-track{height:18px;background:#1b232b;border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#0f766e,#2dd4bf)}
+  .bar-fill.esp{background:linear-gradient(90deg,#9f1239,#f87171)}
+  .bar-fill.pi{background:linear-gradient(90deg,#a16207,#fbbf24)}
+  .bar-row .val{text-align:right;color:var(--ink-3);font-size:12px}
+  .bars .note{font-size:12px;color:var(--ink-3);margin-top:12px}
+
+  /* quotes */
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.quotes{grid-template-columns:1fr}}
+  .quote{
+    background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:12px;padding:18px 20px;box-shadow:var(--shadow);
+  }
+  .quote p{margin:0 0 10px;font-size:14.5px;color:var(--ink-2)}
+  .quote .src{font-size:12px;color:var(--ink-3)}
+  .quote.against{border-left-color:var(--bad)}
+  .quote.against p{color:var(--ink-2)}
+
+  /* buy list */
+  .buys{display:grid;gap:14px}
+  .buy{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;
+    box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 220px;gap:16px;
+  }
+  @media(max-width:760px){.buy{grid-template-columns:1fr}}
+  .buy h4{margin:0 0 6px;font-size:16px}
+  .buy p{margin:0;font-size:14px;color:var(--ink-2)}
+  .buy .spec{font-size:12.5px;color:var(--ink-3);border-left:1px dashed var(--line);padding-left:14px}
+  .buy .spec b{color:var(--ink)}
+
+  /* risks */
+  .risks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.risks{grid-template-columns:1fr}}
+  .risk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+  .risk .h{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;margin-bottom:6px}
+  .risk .dot{width:8px;height:8px;border-radius:50%;background:var(--warn);flex:none}
+  .risk.severe .dot{background:var(--bad)}
+  .risk p{margin:0;font-size:13.5px;color:var(--ink-3)}
+
+  /* method */
+  .method-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){.method-grid{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .panel h4{margin:0 0 10px;font-size:15px}
+  .panel p, .panel li{font-size:13.5px;color:var(--ink-2)}
+  .panel ul{margin:8px 0 0;padding-left:18px}
+  .kw{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .kw span{font-size:12px;background:#1a222a;border:1px solid var(--line);border-radius:7px;padding:3px 8px;color:var(--ink-2)}
+  details{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  details summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:14.5px;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary:after{content:"＋";float:right;color:var(--ink-3)}
+  details[open] summary:after{content:"－"}
+  .appendix{padding:0 20px 20px}
+  .appendix table{min-width:0;font-size:12.5px}
+  .appendix th,.appendix td{padding:8px 10px}
+  .tagrel{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap}
+  .tagrel.a{background:var(--good-soft);color:var(--good)}
+  .tagrel.b{background:var(--warn-soft);color:var(--warn)}
+  .tagrel.c{background:#1d252d;color:var(--ink-3)}
+
+  /* final */
+  .final{
+    background:#101418;color:#f5f2ec;border-radius:var(--radius);padding:32px 34px;margin-bottom:22px;
+    background-image:radial-gradient(600px 260px at 100% 0%, rgba(194,65,12,.22), transparent 60%);
+  }
+  .final h3{margin:0 0 8px;font-size:22px;color:#fff}
+  .final .lead{color:#b9c2c8;font-size:14.5px;margin:0 0 18px}
+  .final ol{margin:0;padding-left:20px;color:#e6e9eb;font-size:14.5px}
+  .final li{margin:9px 0}
+  .final b{color:#ff9a62}
+  footer{padding:30px 0 56px;color:var(--ink-3);font-size:12.5px}
+  footer p{margin:4px 0}
+  .disclaimer{background:var(--warn-soft);border:1px solid #5a4a1a;border-radius:10px;padding:12px 16px;font-size:12.5px;color:#f3d98b;margin-top:18px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><i></i> 小红书调研 · 2026-11-08/09 · crawlbase / harvest</div>
+    <h1>想用一块小板子当 <em>Agent</em> 来控制安卓，<br>到底该买什么？</h1>
+    <p class="lead">
+      直接回答：<b>如果你控制的是安卓，第一选择不是 ESP32。</b>
+      安卓自带 ADB，插一根线就能“既看屏又点屏”；ESP32 只能当“手”，还得另找“眼睛和大脑”。
+      真要一台独立小机器，<b>二手 4GB 安卓手机</b> 比同价位任何开发板都更划算；要板子形态，就买 <b>2GB 内存的 Linux 小板</b>；
+      ESP32-S3 只在“你已经有电脑/服务器当大脑”或“控制 iPhone”时才值得买。
+      另外补了一轮 <b>小主机 / 工控机 / NAS</b>：结论是控手机用不上 NAS，要三合一就买一台 1L 二手迷你主机，别搬二手服务器回家。
+    </p>
+    <div class="stats">
+      <div class="stat"><div class="n">2958<small>篇</small></div><div class="l">搜索结果卡片（标题/作者/赞/链接）</div></div>
+      <div class="stat"><div class="n">161<small>篇</small></div><div class="l">标题级严格相关</div></div>
+      <div class="stat"><div class="n">110<small>篇</small></div><div class="l">打开正文并读评论</div></div>
+      <div class="stat"><div class="n">937<small>条</small></div><div class="l">读取的评论（含展开回复）</div></div>
+    </div>
+    <p style="margin:18px 0 0"><a href="数据预览.html" style="display:inline-block;background:#2a1a12;border:1px solid #6b3a26;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700">查看真实采集数据预览 →（原文 / 正文 / 评论 / 原贴链接）</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 01 结论 -->
+  <section id="verdict">
+    <div class="sec-head"><span class="sec-num">01</span><h2>结论先行</h2></div>
+    <p class="sub">按“最低成本 + 够用的内存/CPU + 有没有现成组合”排序，结论如下。</p>
+    <div class="verdict-grid">
+      <div class="verdict-main">
+        <h3>一句话：先别买 ESP32，按这个顺序花钱</h3>
+        <p><strong>① 0 元先验证：</strong>用你现有的电脑或闲置旧手机，装 ADB / Operit / Open-AutoGLM 这类现成方案，先把“Agent 能不能替你操作安卓”跑通。小红书里有大量“一根 USB 线让 AI 自己玩手机”的实测，硬件成本是 0。</p>
+        <p><strong>② 要一台独立、能 24 小时跑的小机器：</strong>优先买 <strong>二手 4GB 内存以上的安卓手机</strong>（约 ¥50–200）。它自带电池、WiFi、USB OTG，CPU 是骁龙 835 级别，内存 4–8GB，同价位没有任何开发板能打过；装 Termux + Ubuntu 后可以跑 ADB、脚本和控制循环。</p>
+        <p><strong>③ 一定要“开发板”形态：</strong>买 <strong>2GB 内存的 Linux 小板</strong>（香橙派 Zero 2W / Radxa Zero 3W，约 ¥120–200），或更省的 Luckfox Pico（约 ¥60–100，256MB 内存，只跑控制循环够用）。</p>
+        <p><strong>④ 只有这两种情况才买 ESP32-S3：</strong>你要控制的是 iPhone（有现成的 ESP32 iPhone Agent 项目）；或者你已经有电脑/服务器当“大脑”，只缺一只便宜的“USB 手”。安卓上它不划算。</p>
+      </div>
+      <aside class="side-note">
+        <h4>为什么大家都会先想到 ESP32</h4>
+        <ul>
+          <li>“50 元让 AI 控制手机”的爆款笔记，主角基本都是 <b>ESP32-S3</b>，不是普通 ESP32。</li>
+          <li>这些项目控制的是 <b>iPhone</b>：靠 AirPlay 拿画面 + USB 模拟键鼠。</li>
+          <li>安卓没有 AirPlay；但安卓有 <b>ADB</b>，一根线就能截图 + 点击，反而更简单。</li>
+          <li>评论区原话：“安卓切开发者模式，让 Mac 上的 agent 用 adb 控制平板，可以节省一个 ESP32，还能截图。”</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 02 两条路线 -->
+  <section id="routes">
+    <div class="sec-head"><span class="sec-num">02</span><h2>先分清：iPhone 路线和安卓路线不是一回事</h2></div>
+    <p class="sub">这是整份调研里最关键的一条。同样的“小板子”，在两种手机上价值完全不同。</p>
+    <div class="two-col">
+      <div class="route ios">
+        <span class="tag">iPhone / iOS</span>
+        <h3>没有 ADB，只能用“物理手”</h3>
+        <p>iOS 不允许外部主机直接读屏、注入点击，所以社区的做法是：<span class="k">ESP32-S3 当 AirPlay 接收器</span>拿画面，同时<span class="k">模拟 USB 键鼠</span>做点击。板子是必需的。</p>
+        <div class="chain">
+          <span><b>眼睛</b> AirPlay 投屏</span>
+          <span><b>大脑</b> 电脑/云端视觉模型</span>
+          <span><b>手</b> ESP32-S3 USB HID</span>
+        </div>
+        <p style="margin-top:14px;font-size:13px;color:var(--ink-3)">代表项目：onehumanbeing/esp32-iphone-agent（作者 Henry，笔记 363 赞）。已明确：<b>主要针对 iPhone，安卓不适用</b>。</p>
+      </div>
+      <div class="route android">
+        <span class="tag">Android / 安卓</span>
+        <h3>有 ADB，板子可以直接省掉</h3>
+        <p>开发者选项 + USB 调试后，ADB 一条线同时解决<span class="k">看屏（screencap / uiautomator）</span>和<span class="k">点屏（input tap / swipe / text）</span>，免 root。板子若只做 HID，等于多买一只手。</p>
+        <div class="chain">
+          <span><b>眼睛</b> adb screencap</span>
+          <span><b>大脑</b> 本机/云端模型</span>
+          <span><b>手</b> adb input</span>
+        </div>
+        <p style="margin-top:14px;font-size:13px;color:var(--ink-3)">评论区原话：“iOS 转一下还有道理，<b>安卓纯粹脱裤子放屁</b>”；另一条：“有的安卓 App 会查是否开了 adb”。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 选项 -->
+  <section id="options">
+    <div class="sec-head"><span class="sec-num">03</span><h2>五个选项，按性价比排序</h2></div>
+    <p class="sub">价格来自笔记/评论区出现价与大致行情，含必要线材但不含模型 API 费用；下单前请自行核对。</p>
+    <div class="opts">
+
+      <article class="opt good pick">
+        <div class="rank"><span class="big">A</span><span class="cap">首选</span></div>
+        <div>
+          <h3>现有电脑 / 闲置旧手机 + 现成软件（0 元硬件）</h3>
+          <div class="price">¥0（你已有的设备）</div>
+          <p>先用 ADB 把“看屏—决策—点击”闭环跑通。安卓免 root，只要开发者选项 + USB 调试；手机上也可以直接装 Agent App（Operit、Open-AutoGLM、mobilerun、Mika、Android-Remote-Control-MCP）。想不开 USB 调试，可用 Shizuku 的无线调试配对自激活，同样不需要电脑或板子。</p>
+          <p class="why"><b>原因：</b>这是唯一能先验证需求、再决定要不要买硬件的路径。很多评论直接说“做这个没必要买板子”“太复杂了，根本不需要硬件”。</p>
+          <div><span class="badge ok">免 root</span><span class="badge ok">能读屏</span><span class="badge warn">需要 USB 授权</span><span class="badge warn">部分 App 检测 ADB</span></div>
+        </div>
+        <div class="meta">
+          <div class="row"><span>参考成本</span><b>¥0</b></div>
+          <div class="row"><span>内存 / CPU</span><b>电脑或旧手机</b></div>
+          <div class="row"><span>能跑 Agent</span><b>是</b></div>
+          <div class="row"><span>能读屏</span><b>是</b></div>
+          <div class="row"><span>上手难度</span><b>低</b></div>
+        </div>
+      </article>
+
+      <article class="opt good">
+        <div class="rank"><span class="big">B</span><span class="cap">最划算</span></div>
+        <div>
+          <h3>二手 4GB+ 安卓手机（当独立控制器）</h3>
+          <div class="price">约 ¥50–200</div>
+          <p>一部旧手机就是一台带电池、WiFi、USB OTG、屏幕的 Linux 机器。装 Termux + proot Ubuntu + Docker，接另一台手机跑 ADB；性能远超同价开发板。</p>
+          <p class="why"><b>原因：</b>笔记实测“3 部旧手机搭服务器，骁龙 835 以上、内存 4GB 以上够用，电费约 5 元/月”；另一篇用旧 P30 Pro 做成免 root 的“息屏云手机”（RustDesk + Shizuku + Extinguish）。</p>
+          <div><span class="badge ok">内存 4–8GB</span><span class="badge ok">CPU 强</span><span class="badge ok">自带电池/WiFi</span><span class="badge warn">长期插电伤电池</span></div>
+        </div>
+        <div class="meta">
+          <div class="row"><span>参考成本</span><b>¥50–200</b></div>
+          <div class="row"><span>内存 / CPU</span><b>4–8GB / 骁龙 835+</b></div>
+          <div class="row"><span>能跑 Agent</span><b>是（云端模型）</b></div>
+          <div class="row"><span>能读屏</span><b>是</b></div>
+          <div class="row"><span>上手难度</span><b>中</b></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <div class="rank"><span class="big">C</span><span class="cap">板子形态</span></div>
+        <div>
+          <h3>2GB 级 Linux 小板（香橙派 Zero 2W / Radxa Zero 3W）</h3>
+          <div class="price">约 ¥120–200</div>
+          <p>四核 ARM + 1–4GB 内存 + WiFi + USB OTG，跑 Debian/Linux，接手机用 ADB 截图和点击。可以 24 小时独立运行，体积比旧手机小。</p>
+          <p class="why"><b>原因：</b>板子要“自己当大脑”，至少得跑 Linux + adb + 控制循环。ESP32 做不到；256MB 的 Luckfox 能跑但没余量，512MB 的 Pi Zero 2W 也偏紧，2GB 是舒适线。</p>
+          <div><span class="badge ok">独立运行</span><span class="badge ok">ADB 读屏</span><span class="badge warn">要配电源/散热/外壳</span><span class="badge warn">本地跑不动视觉模型</span></div>
+        </div>
+        <div class="meta">
+          <div class="row"><span>参考成本</span><b>¥120–200</b></div>
+          <div class="row"><span>内存 / CPU</span><b>2–4GB / 四核 ARM</b></div>
+          <div class="row"><span>能跑 Agent</span><b>是（云端模型）</b></div>
+          <div class="row"><span>能读屏</span><b>是</b></div>
+          <div class="row"><span>上手难度</span><b>中高</b></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <div class="rank"><span class="big">D</span><span class="cap">只当手</span></div>
+        <div>
+          <h3>ESP32-S3（¥37–75，仅限“已有大脑”）</h3>
+          <div class="price">约 ¥36.9–75</div>
+          <p>认准 <b>S3</b>：原生 USB OTG，能模拟键鼠/触摸屏。评论区出现的野牛物联 ESP32-S3 约 36.9 元；XIAO ESP32S3 约 ¥60–75。经典 ESP32 只能走蓝牙 HID，ESP32-C3 只有 USB Serial/JTAG，不能当 USB 键鼠。</p>
+          <p class="why"><b>原因：</b>安卓场景它看不到屏幕，Agent 必须跑在电脑/云端；如果你已经有电脑，它是最便宜的“USB 手”。控制 iPhone 时才是主角。</p>
+          <div><span class="badge bad">跑不了 Agent</span><span class="badge bad">安卓看不到屏</span><span class="badge ok">最便宜的 HID</span><span class="badge warn">需校准/易点不准</span></div>
+        </div>
+        <div class="meta">
+          <div class="row"><span>参考成本</span><b>¥37–75</b></div>
+          <div class="row"><span>内存 / CPU</span><b>512KB + 2/8MB PSRAM / 240MHz</b></div>
+          <div class="row"><span>能跑 Agent</span><b>否</b></div>
+          <div class="row"><span>能读屏</span><b>否（安卓）</b></div>
+          <div class="row"><span>上手难度</span><b>中</b></div>
+        </div>
+      </article>
+
+      <article class="opt no">
+        <div class="rank"><span class="big">E</span><span class="cap">不推荐</span></div>
+        <div>
+          <h3>成品群控箱 / 树莓派 4B / 高价套件</h3>
+          <div class="price">¥299 起（K16 手机箱）</div>
+          <p>K16 是 16 口手机阵列箱（HUB + 充电 + 散热，¥299 起），适合批量养号，不适合“一台手机 + 一个 Agent”。树莓派 4B 价格高、体积大，同预算不如二手手机或 Zero 2W。</p>
+          <p class="why"><b>原因：</b>单机需求用不上 16 口；这属于“已经组合好的方案”，但组合的方向是多机群控，不是低成本的单机 Agent。</p>
+          <div><span class="badge warn">单机浪费</span><span class="badge warn">价格高</span><span class="badge bad">不解决读屏</span></div>
+        </div>
+        <div class="meta">
+          <div class="row"><span>参考成本</span><b>¥299+</b></div>
+          <div class="row"><span>内存 / CPU</span><b>取决于接的手机</b></div>
+          <div class="row"><span>能跑 Agent</span><b>需另配主机</b></div>
+          <div class="row"><span>能读屏</span><b>需另配方案</b></div>
+          <div class="row"><span>上手难度</span><b>高</b></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 04 对比 -->
+  <section id="compare">
+    <div class="sec-head"><span class="sec-num">04</span><h2>把“钱花在内存和 CPU 上”摊开看</h2></div>
+    <p class="sub">同价位里，二手安卓手机的内存/CPU 是碾压级的；ESP32 再便宜也跑不了 Linux 和 Agent。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>方案</th><th>参考价</th><th>内存</th><th>CPU</th><th>本地跑 Linux / Agent</th><th>能读安卓屏幕</th><th>免 root</th><th>主要坑</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>现有电脑/旧手机 + 软件</b></td><td>¥0</td><td>已有</td><td>已有</td><td class="yes">能</td><td class="yes">能</td><td class="yes">是</td><td>要开 USB 调试；部分 App 检测 ADB</td>
+          </tr>
+          <tr>
+            <td><b>二手 4GB+ 安卓手机</b></td><td>约 ¥50–200</td><td>4–8GB</td><td>骁龙 835+</td><td class="yes">能（Termux+Ubuntu）</td><td class="yes">能</td><td class="yes">是</td><td>长期插电电池损耗；需 OTG</td>
+          </tr>
+          <tr>
+            <td><b>香橙派 Zero 2W / Radxa Zero 3W</b></td><td>约 ¥120–200</td><td>2–4GB</td><td>四核 ARM</td><td class="yes">能（跑云端 Agent 循环）</td><td class="yes">能</td><td class="yes">是</td><td>要配电源/外壳；本地跑不动视觉模型</td>
+          </tr>
+          <tr>
+            <td><b>Luckfox Pico / Pi Zero 2W</b></td><td>约 ¥60–180</td><td>256–512MB</td><td>单核/四核 ARM</td><td class="mid">勉强</td><td class="yes">能</td><td class="yes">是</td><td>内存吃紧，别开重服务</td>
+          </tr>
+          <tr>
+            <td><b>ESP32-S3</b></td><td>约 ¥37–75</td><td>0.5MB + PSRAM</td><td>240MHz 双核</td><td class="no">不能</td><td class="no">不能（安卓）</td><td class="yes">是</td><td>只是“手”；点不准、要校准</td>
+          </tr>
+          <tr>
+            <td><b>ESP32 经典 / C3</b></td><td>约 ¥8–40</td><td>0.4–0.5MB</td><td>160–240MHz</td><td class="no">不能</td><td class="no">不能</td><td class="yes">是</td><td>无 USB OTG HID，只能蓝牙或不适配</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bars">
+      <h4>可用内存对比（条形为示意，不是线性刻度）</h4>
+      <div class="bar-row"><span>ESP32-S3</span><div class="bar-track"><div class="bar-fill esp" style="width:3%"></div></div><span class="val">0.5MB + PSRAM</span></div>
+      <div class="bar-row"><span>Luckfox Pico</span><div class="bar-track"><div class="bar-fill pi" style="width:8%"></div></div><span class="val">256MB</span></div>
+      <div class="bar-row"><span>Pi Zero 2W</span><div class="bar-track"><div class="bar-fill pi" style="width:14%"></div></div><span class="val">512MB</span></div>
+      <div class="bar-row"><span>香橙派 Zero 2W</span><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div><span class="val">2GB</span></div>
+      <div class="bar-row"><span>二手安卓手机</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">4–8GB</span></div>
+      <p class="note">注意：视觉大模型不可能跑在这些小板子上（需要 8GB+ 甚至 GPU）。现实做法都是“板子/手机跑控制循环，模型走云 API 或局域网电脑”。所以你需要的内存其实不大，512MB–2GB 就够；真正拉开差距的是“能不能跑 Linux/adb”。</p>
+    </div>
+  </section>
+
+  <!-- 05 为什么 ESP32 -->
+  <section id="why">
+    <div class="sec-head"><span class="sec-num">05</span><h2>为什么安卓上“ESP32 方案”被评论区劝退</h2></div>
+    <p class="sub">不是 ESP32 不好，是它在安卓这条链里只补了“手”，而安卓刚好不缺手。</p>
+    <div class="quotes">
+      <div class="quote">
+        <p>“小知识：安卓切到开发者模式，让 Mac 上的 agent 用 adb 去控制平板，可以节省一个 ESP32 开发板，还能截图。”</p>
+        <div class="src">——《一块 ESP32，让 AI 帮我点平板》评论区</div>
+      </div>
+      <div class="quote">
+        <p>“iOS 转一下还有道理。Android 纯粹脱裤子放屁了。”</p>
+        <div class="src">——同上，评论区</div>
+      </div>
+      <div class="quote against">
+        <p>“为什么不直接用手机软件控制呢？”“做这个没必要买板子。”</p>
+        <div class="src">——《开源Agent用ESP32接管手机》评论区</div>
+      </div>
+      <div class="quote against">
+        <p>“这个项目目前主要针对的是 iPhone……AirPlay 投屏是苹果自家的协议，安卓手机没有对应的原生支持。”</p>
+        <div class="src">——同上，作者回复</div>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:24px">
+      反过来，ESP32 在两种场景仍然值得：<b>①控制 iPhone</b>（没有 ADB，只能物理模拟）；<b>②某些 App 会检测 ADB/开发者选项</b>，
+      这时“物理键鼠”反而是绕过检测的手段。评论区也提到“有的安卓 App 会查是否开了 adb”，这是 ESP32 在安卓上唯一站得住的理由。
+    </p>
+  </section>
+
+  <!-- 06 千篇样本 -->
+  <section id="sample">
+    <div class="sec-head"><span class="sec-num">06</span><h2>2958 篇样本里，安卓侧的答案偏向哪边</h2></div>
+    <p class="sub">卡片级扫描不等于每篇都读：2958 篇里只有 <b>161 篇</b>标题能严格对上“手机/安卓 + 控制/自动化/Agent/ADB/低成本主机”。这个分布本身就是结论。</p>
+    <div class="bars">
+      <h4>严格相关的 161 篇，按标题命中的方向拆分（可重叠）</h4>
+      <div class="bar-row"><span>安卓 Agent / 软件</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">49 篇</span></div>
+      <div class="bar-row"><span>自动化 / 点击脚本</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span class="val">44 篇</span></div>
+      <div class="bar-row"><span>ADB / 远程控制</span><div class="bar-track"><div class="bar-fill" style="width:69%"></div></div><span class="val">34 篇</span></div>
+      <div class="bar-row"><span>ESP32 / HID 路线</span><div class="bar-track"><div class="bar-fill esp" style="width:41%"></div></div><span class="val">20 篇</span></div>
+      <div class="bar-row"><span>低成本主机 / 旧设备</span><div class="bar-track"><div class="bar-fill pi" style="width:43%"></div></div><span class="val">21 篇</span></div>
+      <p class="note">同一篇可能同时属于两个方向（例如“ESP32 + 手机 Agent”），所以合计大于 161。</p>
+    </div>
+    <div class="two-col" style="margin-top:18px">
+      <div class="panel">
+        <h4>读出来的三个结论</h4>
+        <ul>
+          <li><b>安卓侧的主流是软件，不是板子。</b> Agent/软件 49 篇 + 自动化 44 篇 + ADB 34 篇，远厚于 ESP32/HID 的 20 篇。</li>
+          <li><b>ESP32 的 20 篇里，很大一部分是 iPhone 项目。</b>标题含 iPhone/iOS 的“ESP32 控制手机”在样本里反复出现，和安卓不是同一条路线。</li>
+          <li><b>“低成本主机”这次扩到 21 篇，声音在变大。</b>旧手机服务器、Termux、Shizuku、scrcpy、电视盒子、随身 WiFi 都有可复现方案，价格都比开发板套件低或接近。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>为什么 2958 篇里九成是噪声</h4>
+        <p>小红书搜索是语义召回，不是精确检索：搜“ESP32 控制手机”会召回 ESP32 点灯、卫星、流体模拟、智能家居，也会召回“手机自动化”生活技巧。这是平台常态，不是采集失败。</p>
+        <p style="margin-top:8px">所以本次采用两层口径：<b>2958 篇卡片</b>看方向和热度，<b>110 篇正文 + 937 条评论</b>看真实体验与翻车点；结论只建立在后者，前者用于确认“这个方向在社区里有多大”。全部原始记录（标题、正文、评论、点赞、原贴 URL）都在 <a href="数据预览.html">数据预览页</a>，可逐条核对。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 买什么 -->
+  <section id="buy">
+    <div class="sec-head"><span class="sec-num">07</span><h2>如果现在下单，具体买什么</h2></div>
+    <p class="sub">按“先便宜后贵”的顺序，只有上一档不够用才升级。</p>
+    <div class="buys">
+      <div class="buy">
+        <div>
+          <h4>① 零成本：先用现成软件 + ADB</h4>
+          <p>电脑装 ADB（或直接用 Claude Code / Codex 这类能跑命令的 Agent），手机开开发者选项 + USB 调试；手机端可试 Operit、Open-AutoGLM、mobilerun、Mika、Android-Remote-Control-MCP。先跑一周，确认你真的需要独立硬件。</p>
+        </div>
+        <div class="spec"><b>成本</b> ¥0<br><b>产出</b> 验证工作流<br><b>证据</b> 多篇实测笔记</div>
+      </div>
+      <div class="buy">
+        <div>
+          <h4>② 独立小机器：二手 4GB+ 安卓手机</h4>
+          <p>选骁龙 835 以上、内存 4GB 以上（笔记点名小米 6、Pixel 3、荣耀 V20 这类）。装 Termux → proot-distro Ubuntu → adb，接目标手机；或用 RustDesk + Shizuku 把旧手机做成“息屏云手机”。</p>
+        </div>
+        <div class="spec"><b>成本</b> 约 ¥50–200<br><b>内存/CPU</b> 4–8GB / 骁龙 835+<br><b>注意</b> 电池长期插电要散热</div>
+      </div>
+      <div class="buy">
+        <div>
+          <h4>③ 要板子：2GB Linux 小板</h4>
+          <p>首选香橙派 Zero 2W（2GB）或 Radxa Zero 3W（2GB）；预算再紧就 Luckfox Pico（256MB，只跑 adb + 控制循环，别开重服务）。买之前确认有 USB OTG 数据口和 WiFi。</p>
+        </div>
+        <div class="spec"><b>成本</b> 约 ¥60–200<br><b>内存/CPU</b> 256MB–4GB / 四核 ARM<br><b>注意</b> 本地跑不了视觉模型</div>
+      </div>
+      <div class="buy">
+        <div>
+          <h4>④ 只缺“手”：ESP32-S3</h4>
+          <p>认准 ESP32-S3（原生 USB OTG）；参考评论区：野牛物联约 ¥36.9，Seeed XIAO ESP32S3 约 ¥60–75。不要买 ESP32-C3（只有 USB Serial/JTAG）或经典 ESP32（只能蓝牙 HID）。适合 iPhone 项目，或已有电脑当大脑的安卓 HID 注入。</p>
+        </div>
+        <div class="spec"><b>成本</b> 约 ¥37–75<br><b>内存/CPU</b> 512KB + PSRAM / 240MHz<br><b>注意</b> 安卓看不到屏，需另配“眼睛”</div>
+      </div>
+    </div>
+
+    <div style="margin-top:36px">
+      <h3 style="margin:0 0 8px;font-size:21px;font-weight:800">额外一台「自己跑 Linux」的机器：最低成本阶梯</h3>
+      <p class="sub" style="margin:0 0 18px">这一轮补搜了洋垃圾小主机、瘦客户机、电视盒子、旧笔记本、旧手机、ARM 小板。结论是：<b>¥50 能买到 Linux，但买不到“够用”；8/16GB 如果指存储，确实不够。</b></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>方案</th><th>参考价</th><th>内存</th><th>存储 / 扩展</th><th>能跑什么</th><th>主要坑</th></tr></thead>
+          <tbody>
+            <tr><td><b>高通 410 随身 WiFi 刷 Debian</b></td><td>¥50</td><td>512MB</td><td>4GB eMMC + TF/USB 扩展板</td><td>PicoClaw 轻量 Agent、IM 接入、7×24 挂机</td><td>跑不了浏览器/Node；只能轻活</td></tr>
+            <tr><td><b>戴尔 / 惠普瘦客户机</b></td><td>准系统 ¥80–280<br>配齐 ¥450–620</td><td>2–8GB</td><td>8–32GB 闪存 + SATA/mSATA</td><td>完整 Debian + adb + Docker</td><td>原装存储不够，要加 SSD；<b>内存按 2026-11 涨到 8G ¥210，配齐并不便宜</b></td></tr>
+            <tr><td><b>二手 x86 迷你主机</b></td><td>准系统 ¥160–280<br>现货整机 ¥500–510</td><td>8–16GB DDR4</td><td>NVMe + 2.5" 双盘位</td><td>Linux + 浏览器 + Agent + adb，全能</td><td>整机常比自己配齐便宜；挑成色与电源</td></tr>
+            <tr><td><b>旧笔记本</b></td><td>约 ¥150–300</td><td>4–16GB</td><td>128GB+</td><td>同上，自带电池和屏幕</td><td>电池老化、占地方</td></tr>
+            <tr><td><b>二手安卓手机</b></td><td>约 ¥50–200</td><td>4–8GB</td><td>64–256GB</td><td>Termux + Ubuntu + adb + Agent</td><td>OTG 兼容性、长期插电</td></tr>
+            <tr><td><b>电视盒子（S905 等）</b></td><td>约 ¥60–120</td><td>2–4GB</td><td>8–16GB eMMC + USB/SD</td><td>Armbian 轻量服务</td><td>存储吃紧、CPU 弱</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub" style="margin:12px 0 0">证据：小红书《50元平替！别再买 Mac mini 跑 OpenClaw 了》（1538 赞，高通 410 随身 WiFi 刷 Debian + PicoClaw）、《80元的戴尔瘦客户机能做啥？》（424 赞）、《549元捡漏 N150 小主机！飞牛同款》（67 赞）。</p>
+      <div class="two-col" style="margin-top:18px">
+        <div class="panel">
+          <h4>如果 8G / 16G 指的是存储</h4>
+          <p>结论：<b>确实不够。</b> 装完 Debian/Ubuntu + Docker + 浏览器，再去掉日志和缓存，8–16GB eMMC 很快就见底，而且 eMMC 写入寿命有限。</p>
+          <p style="margin-top:8px">解法：认准带 <b>SATA / mSATA / M.2</b> 的瘦客户机或迷你主机，加一块 ¥50 左右的 128GB SSD；或者直接用 <b>64GB+ 的旧手机</b> / TF 卡扩展。不要买“不可扩展的 8/16GB eMMC 盒子”当主力 Linux。</p>
+        </div>
+        <div class="panel">
+          <h4>如果 8G / 16G 指的是内存</h4>
+          <p>结论：<b>看用途。</b> 只跑控制循环 + adb + 调云模型，8GB 绰绰有余；要跑 OpenClaw 这类带浏览器的 Agent，8GB 会被浏览器和 Node/Python 吃掉，16GB 才舒适。</p>
+          <p style="margin-top:8px">解法：ARM 小板 16GB 很贵，不划算；<b>二手 x86 迷你主机 / 旧笔记本</b> 的 DDR4 内存可自己加到 16GB——但注意 2026 年 11 月 8GB 单条已涨到约 ¥210、16GB 约 ¥500，所以「翻家里的闲置条」比现买划算得多。</p>
+        </div>
+      </div>
+      <p class="sub" style="margin:18px 0 0">一句话：<b>要“最低价”选 ¥50 高通 410，但只能跑轻量 Agent；要“够用且能扩存储”选 ¥80–280 瘦客户机准系统（前提是家里有闲置 DDR4 笔记本条和 SSD，否则配齐要 ¥450–620）；要“16GB 内存 + 全能”直接买 ¥500 档二手 x86 整机或 ¥570–620 的 N100 整机。</b>旧手机仍然是每块钱买内存/存储最多的那一个。</p>
+    </div>
+
+    <div class="disclaimer">
+      价格说明：¥36.9、¥16.72、¥299 等为笔记/评论区出现的价格；其余为同期的粗略行情区间，不含电源、线材、支架和模型 API 费用。二手手机价格波动大，按成色自行判断。
+    </div>
+  </section>
+
+  <!-- 08 小主机 / 工控机 / NAS -->
+  <section id="hosts">
+    <div class="sec-head"><span class="sec-num">08</span><h2>再往上走：小主机、工控机、NAS 该怎么挑</h2></div>
+    <p class="sub">这一轮补搜了 50 余组关键词、新增 <b>1272 篇</b>卡片，专门看“小主机 / 软路由 / 工控机 / NAS / 二手服务器 / ARM 开发板”。先给结论：<b>如果目标只是“Agent 控安卓”，这些形态都属于“更贵但更省心”的升级项，不是必需品</b>；但如果你本来就想要 NAS 或软路由，那可以一台机器三合一，别买三台。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>形态</th><th>参考价</th><th>内存 / 扩展</th><th>功耗</th><th>适合谁</th><th>主要坑</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>1L 二手迷你主机</b><br><span style="color:var(--ink-3);font-size:12px">联想 Tiny M710q / M720q / M920q、戴尔 OptiPlex Micro、HP ProDesk Mini</span></td>
+            <td>准系统 ¥160–280（不含 CPU）<br>现货整机约 ¥500–510<br>（i5-7500T + 8G + 128G）</td>
+            <td>双 DDR4 笔记本内存槽，16–32GB；NVMe + 2.5" 双盘位；M920x 有 PCIe x8</td>
+            <td class="yes">待机 5–10W<br>满载约 35W</td>
+            <td>要一台机器同时跑 Linux + Agent + Docker + PVE + NAS</td>
+            <td>整机常比自己配齐便宜；联想 M.2 WiFi 槽有白名单，换卡可能报 1802</td>
+          </tr>
+          <tr>
+            <td><b>退役瘦客户机</b><br><span style="color:var(--ink-3);font-size:12px">Dell Wyse 5060 / 5070、HP T630</span></td>
+            <td>准系统 ¥188–280<br>配齐 8G+128G 约 ¥450–620</td>
+            <td>DDR4 SO-DIMM 插槽（5070 官方 2×4G）；M.2 2280 <b>只吃 SATA、不认 NVMe</b>；厚款 5070 有 PCIe x4</td>
+            <td class="yes">5070 空载约 2.2W<br>PVE+2VM+4LXC 约 5W</td>
+            <td>只跑脚本 / 盯盘 / Docker，不插扩展卡</td>
+            <td>内存单买不便宜，配齐价接近 N100 整机；杂牌电源会半夜掉盘</td>
+          </tr>
+          <tr>
+            <td><b>N100 / N150 新小主机</b></td>
+            <td>¥375–549</td>
+            <td>单通道 DDR4/DDR5，多数 16GB 封顶（少数 32GB）；1×M.2 + 1×SATA</td>
+            <td class="yes">6–15W</td>
+            <td>7×24 挂机、软路由、轻度 NAS、本地小模型</td>
+            <td>单通道内存、核显弱、多盘位版本溢价明显；PCIe 通道少</td>
+          </tr>
+          <tr>
+            <td><b>J4125 / N5105 四网口工控机</b></td>
+            <td>¥200–500（准系统/二手）</td>
+            <td>单通道内存，常见 8–16GB；多 2.5G 网口，盘位少</td>
+            <td class="yes">6–12W</td>
+            <td>只做软路由 / 防火墙 / 旁路由</td>
+            <td>CPU 偏老；多网口对“控手机”完全没用；工控机装家用 SSD 有掉盘案例</td>
+          </tr>
+          <tr>
+            <td><b>NAS 整机 / DIY</b><br><span style="color:var(--ink-3);font-size:12px">星际蜗牛、万由、飞牛 + N100 双网口</span></td>
+            <td>蜗牛机身 ¥200–400（不含内存/盘）<br>N100 双网口 7 盘位 DIY 约 ¥730<br>成品飞牛约 ¥600</td>
+            <td>4–8GB 起，可上 16GB；4–7 个 3.5" 盘位</td>
+            <td class="mid">10–30W（不含硬盘）</td>
+            <td>真的要存文件、跑影视库、备份</td>
+            <td><b>硬盘才是大头</b>：4×4T 二手盘 ¥800+；蜗牛 J1900 性能弱、机箱吵</td>
+          </tr>
+          <tr>
+            <td><b>ARM 单盘位成品 NAS</b><br><span style="color:var(--ink-3);font-size:12px">海康 H99 Pro 这类老设备</span></td>
+            <td>约 ¥120 + 硬盘 ¥80</td>
+            <td>1GB DDR3 / 128MB 闪存；单盘位，最大 12T；千兆网口 + USB 3.0</td>
+            <td class="yes">满载 10.5W<br>休眠 3.2W</td>
+            <td>只想备份相册、当私人云盘的小白</td>
+            <td>老机器插件几乎没有；公网只有 2–3MB/s；性能别指望跑 Docker</td>
+          </tr>
+          <tr>
+            <td><b>二手塔式 / 机架服务器</b><br><span style="color:var(--ink-3);font-size:12px">R730xd、E5 洋垃圾、X99</span></td>
+            <td>¥1000–2000<br>（双 E5-2686V4 + 128G + 双电约 ¥1600）</td>
+            <td>内存极大（128GB+），SAS 多盘位，可插显卡</td>
+            <td class="no">待机 80–200W<br>满载更高</td>
+            <td>已有独立机房/电费预算，要跑多台虚拟机</td>
+            <td>噪音大、电费高（评论区“开两个月电费过 200”）、家里放不住</td>
+          </tr>
+          <tr>
+            <td><b>旧电脑 / 旧笔记本改造</b></td>
+            <td>¥0–300</td>
+            <td>取决于旧机；可加内存/SSD</td>
+            <td class="yes">实测四台设备合计约 36W</td>
+            <td>手上就有吃灰机器的人</td>
+            <td>性能与扩展看运气；老硬盘要换</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="sub" style="margin:12px 0 0">卡片级价格证据：《预算180元！保姆级 Nas 安装教程》（2149 赞）、《150 元的 8 代小主机 HP 400 G4 拆装机及飞牛测试》（488 赞）、《98 元的联想小主机拆装机及飞牛 NAS 体验》（335 赞）、《480 元的 A4 小主机》（317 赞）、《自己 diy nas 成本 730，n100 双网口加 7 盘位》（312 赞）、《X99 洋垃圾平台搭配思路分享》（803 赞）、《为什么 2026 年我还在推荐 J4125？》（62 赞）。</p>
+
+    <div class="two-col" style="margin-top:18px">
+      <div class="panel">
+        <h4>电费：这才是“24 小时开机”的真正成本</h4>
+        <p>按 0.57 元/度粗算：<b>10W 常年开 ≈ ¥50/年</b>；<b>80W ≈ ¥400/年</b>；<b>200W ≈ ¥1000/年</b>。一台二手服务器一年的电费，足够再买一台 N100 小主机。</p>
+        <p style="margin-top:8px">评论区原话：“开了两个月单台服务器电费过 200，已经考虑换 Dell 瘦客户端”“这玩意待机很费电，放自己家里电费伤不起”“630 平时也就 80 来 W”“品牌电脑待机不到 10W”。</p>
+      </div>
+      <div class="panel">
+        <h4>内存上限：决定它能不能当“真主机”</h4>
+        <p><b>N100 大多是单通道、16GB 封顶</b>；J4125/N5105 工控机同理。<b>1L 二手 i5 迷你主机</b>是双插槽，16–32GB 随便加，这也是它比 N100 贵一点仍然值的原因。</p>
+        <p style="margin-top:8px">评论区原话：“8G 内存太小了”“旧电脑耗电啊，长期跑不如去淘个 N100 之类的小主机”——注意后半句的前提是“只跑轻服务”；要跑浏览器型 Agent，内存仍然优先。</p>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:18px">
+      <div class="panel">
+        <h4>实测 A：惠普 800 G4 SFF + i3-8100T，待机 7–12W</h4>
+        <p>《实操 手搓一个低成本 nas 待机功耗 7w》（64 赞）：准系统 ¥360（作者说“买贵了，以前两百多”）+ i3-8100T ¥90，装 1 块 M.2 SSD、1 块 1T 机械、8G 内存，飞牛 OS，实测待机 12W，硬盘自动休眠后 7W，“真静音，体积不大”。</p>
+        <p style="margin-top:8px">评论区补充：戴尔 3040 SFF 做软路由待机 12W（为了用上 2×8G DDR3L）；锐角云 ¥200 多（8+64+128）可做轻 NAS。这条路线就是“1L/SFF 二手整机 + 低压 i3/i5”。</p>
+      </div>
+      <div class="panel">
+        <h4>实测 B：¥120 的海康 H99 Pro，电费每月不到 5 元</h4>
+        <p>《200 元低成本组建的 nas 私人云盘》（221 赞）：海康 H99 Pro ¥120 + 1T 东芝机械 ¥80；ARM A7 双核 1.2GHz、1GB DDR3、128MB 闪存；满载 10.5W、休眠 3.2W；局域网 50MB/s，公网 2–3MB/s；作者估算“每个月电费 5 块钱以内”。</p>
+        <p style="margin-top:8px">评论区把边界说得很清楚：“这个老机器基本上约等于没有插件，想要功能丰富一点，就加钱买新机器。”<b>这就是“能存但不好玩”的典型</b>——不适合跑 Agent。</p>
+      </div>
+    </div>
+
+    <div class="buys" style="margin-top:26px">
+      <div class="buy">
+        <div>
+          <h4>① 只想要“控安卓的 Linux 主机”：别上 NAS 形态</h4>
+          <p>瘦客户机准系统 ¥80–280，或 1L 二手迷你主机准系统 ¥160–280，就够跑 Linux + adb。但 2026 年 11 月 DDR4 8G 已约 ¥210，<b>现买内存配齐要 ¥450–620，常常比直接买带内存的整机还贵</b>。NAS 的盘位、机箱、硬盘钱对 Agent 没有任何帮助。</p>
+        </div>
+        <div class="spec"><b>推荐</b> 带内存的整机 / 有闲置件再买准系统<br><b>预算</b> ¥250–550<br><b>理由</b> 能跑 Linux + adb；别为 NAS 形态付钱</div>
+      </div>
+      <div class="buy">
+        <div>
+          <h4>② 想“一台机器三合一”（Agent + NAS + 软路由）：1L 二手 i5 迷你主机</h4>
+          <p>联想 M720q/M910q、戴尔 OptiPlex Micro 这类，双内存槽可上 16GB，PVE 里分三个 VM：Linux Agent、NAS、OpenWrt。待机几瓦到十几瓦，比服务器省一个数量级。</p>
+        </div>
+        <div class="spec"><b>参考价</b> ¥200–600<br><b>功耗</b> 待机 5–10W<br><b>注意</b> 只有 1 个 2.5" 盘位</div>
+      </div>
+      <div class="buy">
+        <div>
+          <h4>③ 只要省电 + 新机：N100 / N150 小主机，但别指望大内存</h4>
+          <p>¥375–549，6–15W，跑软路由、轻 NAS、挂机 Agent 都合适；缺点是单通道内存、盘位少。要 16GB 以上或 4 盘位，回到 1L 二手 i5。</p>
+        </div>
+        <div class="spec"><b>参考价</b> ¥375–549<br><b>内存</b> 多为 16GB 上限<br><b>适合</b> 轻负载 7×24</div>
+      </div>
+    </div>
+
+    <div class="quotes" style="margin-top:24px">
+      <div class="quote">
+        <p>“这台树莓派以前放在客厅做 NAS 和软路由的，现在部署 OpenClaw 承载全天候的信息流采集与邮件自动化任务。”</p>
+        <div class="src">——《普通人真的没有必要为了 OpenClaw 买 Mac mini》</div>
+      </div>
+      <div class="quote">
+        <p>“手机大小的 8 代联想 mini 机……待机也是几瓦，貌似是完美的 openclaw 容器。”</p>
+        <div class="src">——《可能是 openclaw 最佳物理容器》</div>
+      </div>
+      <div class="quote against">
+        <p>“机架服务器除了用来折腾和装逼，还能用来干啥？”“我那个都放坏了，噪音太大了。”</p>
+        <div class="src">——《机架式服务器太耗电了吧？》评论区</div>
+      </div>
+      <div class="quote against">
+        <p>“工控机千万别装家用 SSD！”（笔记标题，正文讲兼容性与掉盘踩坑）</p>
+        <div class="src">——工控机相关笔记</div>
+      </div>
+    </div>
+
+    <p class="sub" style="margin:22px 0 0">一句话：<b>控手机不需要 NAS；要三合一就买 1L 二手 i5；只要省电就买 N100；只有确定要存大量文件，才值得为盘位和硬盘花钱；二手企业级服务器不要搬回家。</b></p>
+  </section>
+
+  <!-- 09 整机 / 价格 / 规格 -->
+  <section id="platform">
+    <div class="sec-head"><span class="sec-num">09</span><h2>别按 CPU 捡，按整机平台捡：价格与规格的真实边界</h2></div>
+    <p class="sub">这一节把“能不能刷系统”和“多少钱能落地”两件事拆开说清楚。<b>锁死启动链的是整机平台，不是那颗 CPU</b>：同一颗芯片装进盒子就难刷，装进 1L 小主机就是插 U 盘装系统。所以选型顺序是「整机形态 → 价格 → 规格细节」，不是「先挑 CPU 型号」。</p>
+
+    <div class="two-col" style="margin-bottom:18px">
+      <div class="panel">
+        <h4>为什么盒子难刷：两层锁叠在一起</h4>
+        <p><b>① 启动信任链被密码学锁住。</b>BootROM → Bootloader → 系统分区逐级验签，芯片 eFUSE / Qfprom 熔丝里烧了公钥哈希，只认自家签的包；再加防回滚计数器、AVB + dm-verity 校验分区，改一点就起不来。Bootloader 解锁要申请、清数据、丢保修。</p>
+        <p style="margin-top:8px"><b>② 软硬件强耦合。</b>手机/盒子是 ARM SoC，内核、设备树、GPU/基带/硬解闭源驱动、vendor 分区、红外遥控、Widevine DRM 全绑死在那颗芯片加那块板上；换系统得有人专门适配一版 ROM，适配不全就是相机、蓝牙、硬解全废。</p>
+      </div>
+      <div class="panel">
+        <h4>为什么工控机 / PC 反过来</h4>
+        <p>x86 + UEFI/BIOS 是开放标准：Secure Boot 能关，或用通用 shim；ACPI / PCIe / USB / SATA 让主流 Linux 自带驱动就能跑。它也有固件，只是被设计成「让你选从哪启动」，而不是「只准跑我签的系统」。</p>
+        <p style="margin-top:8px"><b>两个澄清：</b>PC 说的“换系统”只是往硬盘写 OS，BIOS 一动没动——真去刷 BIOS 一样有签名校验、一样能刷砖。<b>分界线不是“工控 vs 盒子”，而是架构够不够标准化、启动链开不开放、有没有人适配过</b>：ARM 工控板照样难刷，部分 Rockchip 盒子反而好刷。</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px">
+      <h4>先把价格口径纠正：100–200 是准系统价，不是能开机的价</h4>
+      <p>2026 年这波内存涨价把“捡垃圾”的老账全打翻了。11 月 6 日闲鱼行情：<b>DDR4 8G 中位约 ¥210</b>（理性区 195–230）、<b>16G 约 ¥500</b>、连 4G 都要 ¥79；Q4 DRAM 合约还在涨。<b>二手 128G M.2 约 ¥40–105</b>（SATA / NVMe 有别），256G 约 ¥100–180。</p>
+      <p style="margin-top:8px">于是出现一个反直觉结论：<b>自己配齐常常比买整机还贵</b>。卖家当年是按老价把内存折进整机的，你现在单买一根 8G 就要 200，等于把捡漏省下的机器钱全吐回去。</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>方案</th><th>拆开算</th><th>合计</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Dell Wyse 5070</b></td>
+            <td>准系统 188–280 + 8G 约 200 + 128G 盘 60–105 + 电源 0–40</td>
+            <td class="mid">约 ¥450–620</td>
+            <td>空载 2.2W 极省电；但 M.2 只认 SATA</td>
+          </tr>
+          <tr>
+            <td><b>联想 M710q</b></td>
+            <td>准系统 160–190（<b>不含 CPU</b>）+ T 系 U 50–80 + 8G 约 200 + 盘 60–105 + 电源 0–30</td>
+            <td class="mid">约 ¥470–605</td>
+            <td>双盘位、PCIe 扩展好于瘦客户机</td>
+          </tr>
+          <tr>
+            <td><b>现货整机</b><br><span style="color:var(--ink-3);font-size:12px">M710q i5-7500T + 8G + 128G</span></td>
+            <td>直接买配好的</td>
+            <td class="yes">约 ¥500–510</td>
+            <td>商家全套带电源标到 650；这才是 11 月真正能捡的漏</td>
+          </tr>
+          <tr>
+            <td><b>N100 整机</b></td>
+            <td>8G + 128G 成品</td>
+            <td class="yes">¥570–620</td>
+            <td>6W、新内核、核显能硬解；比配齐的瘦客户机只贵几十</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col" style="margin-top:18px">
+      <div class="panel">
+        <h4>500 档怎么选：瘦客户机只剩一个硬理由</h4>
+        <p>算到 500+ 之后，<b>N100 整机（570–620）反而更省心</b>：功耗更低、内核新、核显能硬解 AV1。瘦客户机现在唯一不可替代的点是——<b>厚款 Wyse 5070 有 PCIe x4 槽</b>，能插多口网卡或 SATA 扩展卡，而 N100 小主机普遍没这槽。</p>
+        <p style="margin-top:8px">只跑脚本、盯盘、Docker，不插卡 → 直接买 N100 整机，别为了省 70 块去折腾二手电源和 SATA 盘。</p>
+      </div>
+      <div class="panel">
+        <h4>想把价格压回两三百，只有三招真管用</h4>
+        <p><b>① 改盯“整机”</b>，不盯准系统：关键词带“带内存 / 带电源 / 公司淘汰 / 整机打包”。<br>
+        <b>② 翻家里的闲置笔记本 DDR4 和旧 SSD</b>——成本归零，这是唯一能把总价拉回 200–300 的办法。<br>
+        <b>③ 别买 4G</b>（¥79 性价比极差，飞牛 / PVE 都要 8G 起），<b>16G 先别碰</b>（¥500 一根）。</p>
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 6px;font-size:17px">规格：内存其实最通用，坑在“形状、代际、协议、瓦数”</h3>
+    <p class="sub" style="margin:0 0 14px">x86 小主机的内存恰恰是最通用的部分，不存在电视盒子那种“焊死在主板上、换不了”的问题。真正的边界是下面五条。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>边界</th><th>规则</th><th>踩坑后果</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>形状</b></td>
+            <td>小主机/瘦客户机用 <b>DDR4 SO-DIMM</b>（约 70mm / 260 针）；台式机 DIMM 约 133mm / 288 针</td>
+            <td>台式机长条<b>物理插不进</b>；翻闲置件必须是笔记本内存条</td>
+          </tr>
+          <tr>
+            <td><b>代际</b></td>
+            <td>M710q / M920q / Wyse 5070 都是 DDR4，彼此通用；N100 新机多是 <b>DDR5</b></td>
+            <td>DDR3 / DDR4 / DDR5 缺口不同，混插装不上；频率不用纠结，2666 插 2400 平台会自动降频</td>
+          </tr>
+          <tr>
+            <td><b>ECC / REG</b></td>
+            <td>E5 洋垃圾那套是带寄存器的 RDIMM</td>
+            <td>和普通 SO-DIMM 完全是两回事，不能混</td>
+          </tr>
+          <tr>
+            <td><b>固件认容量</b></td>
+            <td>Wyse 5070 官方标 8G，早期 1.0.x 固件只认 8G；刷到 1.5.x 后 16G 单条能认，社区实测 24G/32G 也能亮</td>
+            <td>这是唯一像“厂商限制”的地方，<b>是固件版本问题，不是内存不兼容</b></td>
+          </tr>
+          <tr>
+            <td><b>M.2 协议</b></td>
+            <td>Wyse 5070 的 M.2 2280 <b>只吃 SATA III、不支持 NVMe</b>；联想 Tiny 多为 NVMe</td>
+            <td>手上的 NVMe 插 5070 直接不认，白买</td>
+          </tr>
+          <tr>
+            <td><b>电源</b></td>
+            <td>M920x 135W、M710q 65W；圆口各家不通用</td>
+            <td>给杂牌 65W 会“开机无反应”，被误判主板坏；杂牌 12V 会半夜掉盘</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col" style="margin-top:18px">
+      <div class="panel">
+        <h4>下单前问卖家这五句</h4>
+        <p>① 是 x86_64 吗？<br>
+        ② BIOS 能进吗、有没有密码和 Computrace 锁？<br>
+        ③ Secure Boot 能关吗？<br>
+        ④ 带原装电源吗（多少 W）？<br>
+        ⑤ 网卡是 Intel 还是 Realtek？</p>
+        <p style="margin-top:8px">到手第一件事：进 BIOS 把 <b>Restore on AC Power Loss</b> 设为 <b>Power On</b>，否则断电后不会自己起来。</p>
+      </div>
+      <div class="panel">
+        <h4>要升级再补问四句</h4>
+        <p>① 内存是插槽条还是板载？几条几 G、DDR 几代？<br>
+        ② 有没有板载 eMMC（16G 还是 32G）？<br>
+        ③ M.2 槽支持 NVMe 吗？<br>
+        ④ 硬盘位是 2.5" 还是只有 M.2？</p>
+        <p style="margin-top:8px">带 eMMC 能省系统盘钱，但焊死、寿命有限：<b>建议加一块 M.2 SATA 当系统盘，eMMC 只留救急引导</b>。</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h4>明确先别碰的两类</h4>
+      <p><b>E5-2680 v4（49 元）/ 2690 v4（78 元）看着香：</b>X99 全是翻新寨板、120W+ 功耗、无核显必须插亮机卡，7×24 常开完全不划算。<br>
+      <b>ARM 老机器：</b>Docker 镜像、pip wheel、闭源 SDK、加密狗驱动全是架构坑；能跑起来也常常没有你要的那个包。</p>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <h4>盯市场怎么落地</h4>
+      <p><b>轻做法：</b>平台搜索订阅 + 收藏夹降价，排序切“最新发布”；晚 10 点后、早 8–9 点是上新高峰，同城优先能当面验机。<br>
+      <b>自动化：</b>ai-goofish-monitor 这类工具 Docker 起、Cron 定时，多任务各自设关键词 / 价格区间 / 区域，命中推 ntfy / 企业微信 / Bark / Telegram / Webhook，SQLite 存任务与价格历史——正好跑在你捡回来的那台哨兵机上。<br>
+      <b>三个坑：</b>别用主力号高频跑；频率宁低勿高（触发反爬会直接停，没有哪组数字保证安全）；AI 判图那步要自付模型费。</p>
+      <p style="margin-top:8px"><b>两套并行监控词：</b>一套「准系统」卡 ≤¥200（只有家里有闲置内存/盘才出手）；一套「整机 带内存 带电源」卡 ≤¥550（11 月行情下真正能捡到的漏）。</p>
+    </div>
+
+    <p class="sub" style="margin:22px 0 0">一句话：<b>别盯 CPU，盯整机；别盯准系统，盯带内存的整机；别担心内存不兼容，要担心的是台式机长条插不进、DDR 代际、M.2 协议和电源瓦数。预算按 500 准备比较现实，手上有闲置笔记本内存条的话 250–300 能落地。</b></p>
+  </section>
+
+  <!-- 10 风险 -->
+  <section id="risks">
+    <div class="sec-head"><span class="sec-num">10</span><h2>动手前必须知道的坑</h2></div>
+    <p class="sub">这些不是理论风险，是笔记正文和评论区里真实出现的翻车点。</p>
+    <div class="risks">
+      <div class="risk severe">
+        <div class="h"><span class="dot"></span>ADB 会被部分 App 检测</div>
+        <p>评论区原话“有的安卓 App 会查是否开了 adb”。银行、支付、部分游戏可能拒绝运行；这是 ESP32 物理键鼠唯一能翻盘的场景。</p>
+      </div>
+      <div class="risk">
+        <div class="h"><span class="dot"></span>HID 点击会“点不准”</div>
+        <p>ESP32 平板项目实测：ZUI 不认绝对坐标鼠标，要换成 HID 触摸屏；平板旋转后触摸坐标会反，要加 IDC 配置。评论区也有人说“校准第一次可以，后面又不行”。</p>
+      </div>
+      <div class="risk">
+        <div class="h"><span class="dot"></span>视觉模型每一步要等数秒</div>
+        <p>笔记明确写“每一步操作也需要等待数秒”“延迟和成功率一个数字都没有”。想快，优先用 uiautomator 读结构 + 规则，而不是每步都问大模型。</p>
+      </div>
+      <div class="risk">
+        <div class="h"><span class="dot"></span>输入能力有限</div>
+        <p>现成 ESP32 iPhone 项目：键盘只支持英文等 ASCII 字符、横屏应用尚未支持；首次刷固件/装 App 的 Mac 依赖在笔记和评论区里说法不一，需自行核实。</p>
+      </div>
+      <div class="risk">
+        <div class="h"><span class="dot"></span>旧手机长期插电</div>
+        <p>笔记提醒“电池长期插电使用有损耗风险”，建议加散热、定期备份；24 小时跑建议关屏（Shizuku + Extinguish）以降低发热。</p>
+      </div>
+      <div class="risk severe">
+        <div class="h"><span class="dot"></span>“零成本”也有隐性成本</div>
+        <p>模型 API、手机/电脑、线材、支架都不在“50 元”里；笔记作者本人也强调“约 50 元只是小板子”。算总账再决定。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 方法 -->
+  <section id="method">
+    <div class="sec-head"><span class="sec-num">11</span><h2>数据是怎么来的</h2></div>
+    <p class="sub">不是拍脑袋：用 crawlbase 的第 2 档真实浏览器 + 持久登录态，先做 2958 篇卡片级扫描，再对 110 篇打开正文、读 937 条评论。中途被风控拦过两次，冷却后补采到目标值附近即停。</p>
+    <div class="method-grid">
+      <div class="panel">
+        <h4>采集口径</h4>
+        <ul>
+          <li><b>2958 篇</b>搜索结果卡片：标题、作者、点赞、评论数、链接；按 id 去重。</li>
+          <li><b>161 篇</b>标题级严格相关（要求同时出现“手机/安卓”与“控制/自动化/Agent/ADB”等词）。</li>
+          <li><b>110 篇</b>打开正文并读评论，共 <b>937 条</b>评论（含有限展开的回复）。</li>
+          <li>93 组关键词；卡片扫描与深读合计；采集时间 2026-11-08 至 11-09。</li>
+          <li>防风控：真人登录态、滚动间隔 3.2–5 秒、关键词间隔 10–16 秒；被拦两次，各冷却 8–10 分钟后换新关键词继续，达标即停。</li>
+          <li>可复核：原始数据导出在 <a href="数据预览.html">数据预览.html</a>（深读笔记全文 + 评论 + 原贴链接，以及全部卡片库），本页所有引号内的原话都能在那边找到出处。</li>
+          <li>语义相关性模型本次不可用（RuntimeError），改为“严格标题规则 + 人工复核”，没有让模型自动删帖。</li>
+          <li>数据文件：<code>安卓控制/data/xiaohongshu.sqlite3</code>、<code>安卓控制/cards.jsonl</code>。</li>
+        </ul>
+        <h4 style="margin-top:18px">用过的关键词（节选）</h4>
+        <div class="kw">
+          <span>ESP32 控制手机</span>
+          <span>ESP32-S3 模拟键鼠</span>
+          <span>USB HID 安卓</span>
+          <span>ESP32 iPhone Agent</span>
+          <span>安卓 AI Agent 控制手机</span>
+          <span>Open-AutoGLM</span>
+          <span>Operit</span>
+          <span>adb 控制手机</span>
+          <span>Shizuku 激活 硬件</span>
+          <span>手机 OTG 鼠标</span>
+          <span>安卓 投屏 scrcpy</span>
+          <span>旧手机 控制另一台手机</span>
+          <span>树莓派 adb 控制安卓</span>
+          <span>手机群控 硬件 盒子</span>
+          <span>电视盒子 服务器</span>
+          <span>工控机 二手 便宜</span>
+          <span>迷你主机 N100 价格</span>
+          <span>J4125 软路由</span>
+          <span>NAS DIY 低成本</span>
+          <span>星际蜗牛 NAS</span>
+          <span>飞牛OS 小主机</span>
+          <span>联想 M720q 准系统</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h4>最关键的 10 条证据</h4>
+        <ul>
+          <li>《如何用50元的硬件，让AI可以控制Iphone手机》（363 赞）：ESP32-S3 ≈50 元，AI 在电脑/服务器，AirPlay + USB 键鼠。</li>
+          <li>《开源Agent用ESP32接管手机》（157 赞）：评论区确认只支持 iPhone；开发板约 36.9 元。</li>
+          <li>《一块 ESP32，让 AI 帮我点平板》（6 赞）：安卓平板可用，但评论区指出 ADB 能省掉板子还能截图。</li>
+          <li>《全网最细华为平板不用电脑激活Shizuku教学》（528 赞）：安卓可先在手机内拿到 shell 级权限，不必外接板子。</li>
+          <li>《scrcpy-电脑控制手机神器》（446 赞）：ADB 投屏 + 键鼠，一根线完成“看屏 + 操作”。</li>
+          <li>《手机 Agent 离好用，还有很长的路要走…》（370 赞）：手机 Agent 的延迟与成功率仍未到可完全托管。</li>
+          <li>《四天五千星的 Mika，把真Agent装进安卓手机》（188 赞）与《AutoGLM开源》（172 赞）：安卓端 Agent 已有成熟开源组合。</li>
+          <li>《esp32烧录llm agent 控制手机下单蜜雪冰城》（98 赞，视频）：ESP32 参与的是“执行端”，模型仍在云端/主机。</li>
+          <li>《机架式服务器太耗电了吧？》（16 赞）：单台服务器开两个月电费过 200，作者已考虑换 Dell 瘦客户端；评论区“待机都快 200W”“放家里电费伤不起”。</li>
+          <li>《普通人真的没有必要为了 OpenClaw 买 Mac mini》（19 赞）：那台树莓派此前就在客厅做 NAS + 软路由，再拿来做全天候 Agent；“一问需求，大多是信息流处理和文件管理，吕布骑狗”。</li>
+        </ul>
+      </div>
+    </div>
+
+    <details>
+      <summary>展开：首轮深读的 31 篇全名单（另有 79 篇（含小主机 / NAS 方向）未列入）</summary>
+      <div class="appendix">
+        <table>
+          <thead><tr><th>#</th><th>标题</th><th>作者</th><th>赞</th><th>评论</th><th>相关性</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>手机自动化目前最安全方案</td><td>风哥整活</td><td>14</td><td>8</td><td><span class="tagrel b">部分</span></td></tr>
+            <tr><td>2</td><td>📱ESP32 蓝牙控制 APP 来了！</td><td>香橙先生</td><td>88</td><td>2</td><td><span class="tagrel c">无关</span></td></tr>
+            <tr><td>3</td><td>ESP32 蓝牙手机 APP 控制项目📱✨</td><td>香橙先生</td><td>43</td><td>15</td><td><span class="tagrel c">无关</span></td></tr>
+            <tr><td>4</td><td>（无标题）单片机远程控制设备方案</td><td>大学生造物记</td><td>75</td><td>20</td><td><span class="tagrel c">无关</span></td></tr>
+            <tr><td>5</td><td>基于ESP32的手机APP无线舵机控制系统</td><td>香橙先生</td><td>7</td><td>0</td><td><span class="tagrel c">无关</span></td></tr>
+            <tr><td>6</td><td>开源Agent用ESP32接管手机</td><td>极客开源</td><td>157</td><td>15</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>7</td><td>一块 $7 板子，让 AI 摸真 iPhone</td><td>braveman</td><td>—</td><td>0</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>8</td><td>苹果都傻眼了！40r的小板子，直接控制iphone</td><td>赛博盆栽</td><td>256</td><td>15</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>9</td><td>7美元小板，让AI自己操作苹果手机</td><td>CooperCode</td><td>3</td><td>0</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>10</td><td>8K星！AI直接操作你手机</td><td>阿零AI</td><td>95</td><td>5</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>11</td><td>Agent 可以直接操作你的安卓手机！📱</td><td>挖到宝了AI</td><td>53</td><td>4</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>12</td><td>我开发了一个 Android 本地 AI Agent</td><td>Cong</td><td>2</td><td>5</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>13</td><td>4 个开源 Agent，装进手机就干活</td><td>大漠</td><td>5</td><td>1</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>14</td><td>安卓也能跑 DeepSeek Agent 了</td><td>阿泽AI成长笔记</td><td>14</td><td>1</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>15</td><td>树莓派 4b 刷 Android 13系统分享</td><td>RichD</td><td>61</td><td>6</td><td><span class="tagrel c">无关</span></td></tr>
+            <tr><td>16</td><td>一根USB线 让AI自己玩手机</td><td>阿图 AI</td><td>29</td><td>12</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>17</td><td>（无标题）远程桌面 App 合集</td><td>哥谭市耐摔王…</td><td>555</td><td>12</td><td><span class="tagrel b">部分</span></td></tr>
+            <tr><td>18</td><td>大部分人没必要买esp32</td><td>wryyy</td><td>192</td><td>12</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>19</td><td>旧手机变成你的息屏云手机，实测成功</td><td>赵</td><td>7</td><td>0</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>20</td><td>ADB助手 1.0.3：这版远控和连接舒服多了</td><td>沐雨花飞蝶</td><td>39</td><td>12</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>21</td><td>（无标题）3 部旧手机搭服务器</td><td>小番茄🍅</td><td>148</td><td>12</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>22</td><td>如何用50元的硬件，让AI可以控制Iphone手机</td><td>袁老板讲黑客松（Henry）</td><td>363</td><td>12</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>23</td><td>8块钱的ESP32C3开发板买回来自己烧</td><td>听我说是翻车王来了啊</td><td>235</td><td>12</td><td><span class="tagrel b">部分</span></td></tr>
+            <tr><td>24</td><td>一块 ESP32，让 AI 帮我点平板</td><td>字节笔记本</td><td>6</td><td>8</td><td><span class="tagrel a">直接</span></td></tr>
+            <tr><td>25</td><td>远程签到？你只缺一块 ESP32（￥16.72）</td><td>择一</td><td>29</td><td>9</td><td><span class="tagrel b">部分</span></td></tr>
+            <tr><td>26</td><td>ESP32-S3做蚂蚁保护板数据监控和GPS时速</td><td>Hoho</td><td>343</td><td>12</td><td><span class="tagrel c">无关</span></td></tr>
+            <tr><td>27</td><td>是谁还没拥有K16手机箱</td><td>Tiktok后勤部</td><td>5</td><td>0</td><td><span class="tagrel b">部分</span></td></tr>
+            <tr><td>28</td><td>大学生宿舍无wifi无宽带版打喷三方法</td><td>黎</td><td>3220</td><td>12</td><td><span class="tagrel c">无关</span></td></tr>
+            <tr><td>29</td><td>买了个便携屏➕电视盒子来看视频真是不错</td><td>momo</td><td>257</td><td>12</td><td><span class="tagrel c">无关</span></td></tr>
+            <tr><td>30</td><td>给自媒体小白的建议 - 手机云台</td><td>佚格</td><td>114</td><td>12</td><td><span class="tagrel c">无关</span></td></tr>
+            <tr><td>31</td><td>最简单经济快捷的远程振旺盒子操控方法</td><td>星河万里</td><td>26</td><td>12</td><td><span class="tagrel c">无关</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- final -->
+  <section id="final">
+    <div class="final">
+      <h3>如果只记一句话</h3>
+      <p class="lead">安卓场景下，“便宜的板子”不等于“便宜的方案”。先算清你缺的是手、眼睛，还是大脑。</p>
+      <ol>
+        <li><b>你现在有什么？</b> 有电脑或闲置旧手机 → 先 0 元跑 ADB，别买板子。</li>
+        <li><b>要独立 24 小时跑？</b> 买二手 4GB+ 安卓手机（约 ¥50–200），这是内存/CPU 性价比的顶点。</li>
+        <li><b>一定要板子？</b> 2GB Linux 小板（香橙派 Zero 2W / Radxa Zero 3W，约 ¥120–200）。</li>
+        <li><b>控制 iPhone，或已有电脑当大脑？</b> 才买 ESP32-S3（约 ¥37–75），认准 S3，不要 C3/经典款。</li>
+        <li><b>还要一台自己跑 Linux 的机器？</b> ¥50 高通 410 只能跑轻量 Agent；瘦客户机准系统 ¥80–280，但 2026-11 内存涨价后配齐约 ¥450–620；预算按 <b>¥500</b> 准备更现实，手上有闲置 DDR4 笔记本条才能压回 ¥250–300，或者直接买 ¥570–620 的 N100 整机。</li>
+        <li><b>想顺带 NAS / 软路由？</b> 一台 1L 二手 i5 迷你主机（或惠普 800 G4 SFF 机身 + i3-8100T，约 ¥450，内存另算）用 PVE 三合一，待机 7–12W；只做软路由再选四网口工控机；<b>二手企业级服务器不要搬回家</b>（待机 80–200W，电费一年可能上千）。</li>
+      </ol>
+    </div>
+    <footer>
+      <p>数据来源：小红书 · 93 组关键词 · 2958 篇卡片扫描（161 篇标题级严格相关）· 110 篇正文深读 · 937 条评论（crawlbase 第 2 档真实浏览器，2026-11-08 至 11-09）。</p>
+      <p>本地证据库：安卓控制/data/xiaohongshu.sqlite3；卡片明细：安卓控制/cards.jsonl；采集脚本：安卓控制/bulk_cards.py。</p>
+      <p>价格为笔记/评论区出现价与同期行情估算，可能随平台补贴、二手成色波动；技术结论基于笔记正文与评论，未做实物复现。</p>
+    </footer>
+  </section>
+
+</main>
+</body>
+</html>

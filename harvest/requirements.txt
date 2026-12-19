@@ -1,0 +1,4 @@
+# harvest 子系统：平台采集 → RSS，外加手机侧扫码界面
+# 采集本身走第 2 档（bridge），依赖见 tier2_real_browser_cdp/requirements.txt
+qrcode>=7.4   # 二维码用 SVG factory 生成，不需要 Pillow
+zeroconf>=0.131   # serve 绑局域网时发 mDNS 公告，手机不必先知道这台机器的 IP

@@ -1,0 +1,82 @@
+{
+  "tier": 5,
+  "alias": "protocol",
+  "name": "协议级抓取（无浏览器）",
+  "summary": "直接构造 HTTP 请求，模拟浏览器 TLS/JA3 与请求头，不启动任何浏览器。最快、最省资源、最像机器。",
+  "protocol": "crawlbase/1",
+  "profile": {
+    "human_likeness": 1,
+    "automation": 5,
+    "stealth": "very-low",
+    "efficiency": "very-high"
+  },
+  "engines": ["curl_cffi", "tls_client", "requests", "httpx"],
+  "actions": {
+    "fetch": {
+      "desc": "抓单个 URL，返回状态码/响应头/正文，可落盘 body",
+      "params": {
+        "url": "必填，目标 URL",
+        "method": "GET|POST|...，默认 GET",
+        "impersonate": "curl_cffi 指纹目标，如 chrome124 / chrome131 / safari17_0 / firefox133，默认 chrome",
+        "engine": "curl_cffi|tls_client|requests|httpx，默认自动",
+        "headers": "dict，额外/覆盖请求头",
+        "referer": "字符串",
+        "body": "字符串或 JSON 对象（POST body）",
+        "json": "JSON 对象（自动 Content-Type: application/json）",
+        "proxy": "http://host:port 或 socks5://host:port",
+        "params": "query 参数 dict",
+        "timeout_s": "默认 30",
+        "retries": "失败重试次数，默认 1",
+        "save_body": "bool，是否把正文落盘为 artifact，默认 true（文本类）",
+        "max_body_bytes": "正文最多读取字节，默认 8MB，超出截断",
+        "session": "可选，复用某个已持久化的会话（cookie jar）"
+      }
+    },
+    "fetch_batch": {
+      "desc": "批量抓取，支持并发与限速",
+      "params": {
+        "urls": "必填，URL 字符串数组，或 {url, method, ...} 对象数组",
+        "concurrency": "并发数，默认 4",
+        "delay_s": "每个请求间隔秒数，默认 0",
+        "jitter_s": "间隔随机抖动上限，默认 0",
+        "stop_on_error": "bool，默认 false",
+        "session": "可选，共享同一 cookie jar",
+        "其余参数": "同 fetch"
+      }
+    },
+    "probe": {
+      "desc": "只取响应头/状态码（HEAD 或 GET 后即断），用于存活与 WAF 探测",
+      "params": {"url": "必填", "impersonate": "同上"}
+    },
+    "impersonate_targets": {
+      "desc": "列出本机 curl_cffi 支持的指纹目标",
+      "params": {}
+    },
+    "session_open": {
+      "desc": "创建一个持久化会话（cookie jar 存到 .state/sessions/<id>.json）",
+      "params": {"session": "必填，会话 id", "proxy": "可选", "headers": "默认请求头"}
+    },
+    "session_close": {
+      "desc": "删除持久化会话",
+      "params": {"session": "必填"}
+    },
+    "session_list": {"desc": "列出已保存的会话", "params": {}},
+    "session_show": {"desc": "看某个会话的详情（cookie 只显示值长度，不泄露明文）", "params": {"session": "必填"}},
+    "capabilities": {"desc": "输出本文件", "params": {}}
+  },
+  "when_to_use": [
+    "目标数据来自公开 JSON/XHR 接口，无需 JS 渲染",
+    "大规模采集（每秒几十上百请求）",
+    "可以分布式部署、资源预算极紧",
+    "只需要静态 HTML（服务端渲染）"
+  ],
+  "when_not_to_use": [
+    "页面内容靠 JS 渲染且接口未逆向出来",
+    "有验证码 / Cloudflare 挑战页",
+    "需要真实登录态的强反爬站点"
+  ],
+  "notes": [
+    "TLS 指纹可伪装，但行为节奏仍是程序化的；对 Cloudflare Bot Management 这类行为分析无效。",
+    "impersonate 目标需与本机 curl_cffi 版本匹配，用 impersonate_targets 查。"
+  ]
+}

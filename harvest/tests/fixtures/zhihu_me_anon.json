@@ -1,0 +1,11 @@
+{
+  "status": 401,
+  "url": "https://www.zhihu.com/signin?next=%2F",
+  "body": {
+    "error": {
+      "code": 100,
+      "name": "AuthenticationInvalidRequest",
+      "message": "请求头或参数封装错误"
+    }
+  }
+}

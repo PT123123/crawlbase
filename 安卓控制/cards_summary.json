@@ -1,0 +1,1002 @@
+{
+  "total": 1686,
+  "strict_relevant": 115,
+  "by_category": {
+    "ESP32 / HID 路线": 161,
+    "安卓 Agent / 软件": 139,
+    "低成本主机 / 旧设备": 104,
+    "自动化 / 点击脚本": 55,
+    "ADB / 远程控制": 49,
+    "群控 / 成品盒子": 1
+  },
+  "top_examples": {
+    "ESP32 / HID 路线": [
+      {
+        "title": "ESP32火了，这到底是个啥？",
+        "author": "说人话的矿工",
+        "likes": "3742",
+        "url": "https://www.xiaohongshu.com/search_result/6aceff44000000000a026790?xsec_token=ABNwTPUKkOmRB2uPS2bu77tNHgGuDPC7SSewU_ecEMy20=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "用最近比较火的ESP32硬件解决了一个小痛点",
+        "author": "Arthur",
+        "likes": "2414",
+        "url": "https://www.xiaohongshu.com/search_result/6aec80f5000000001a022b4f?xsec_token=ABIORh-2tiKKMhrzEZmSufT9jRcVmEJhkgrGhK4rfx3io=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "20块钱的ESP32，怎么成为AI圈顶流的？",
+        "author": "Lando的AI实践",
+        "likes": "597",
+        "url": "https://www.xiaohongshu.com/search_result/6acf0161000000001303f948?xsec_token=ABOUkwSKNl5nv6goZ9W19DrRBcBZsEcOlsI0z3EZBTn4c=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "上手ESP32开发板，极简步骤一二三",
+        "author": "漂流的火锅",
+        "likes": "574",
+        "url": "https://www.xiaohongshu.com/search_result/692d274a000000001e00b7d9?xsec_token=ABlrQ2fpifgHfyG_klt8UJamaf9N485ZQ42ozBSR5ay3E=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "ESP32 型号怎么选？4 个常见系列一次讲清",
+        "author": "香橙先生",
+        "likes": "438",
+        "url": "https://www.xiaohongshu.com/search_result/6a100e6f00000000350234b6?xsec_token=ABtrrdAujdzxSLtkb-PcyKTMXWk3Sk_27_T3zCG4Pdcks=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "📌 ESP32 10个项目合集｜物联网实战清单",
+        "author": "香橙先生",
+        "likes": "416",
+        "url": "https://www.xiaohongshu.com/search_result/6a69bc530000000011006bee?xsec_token=ABwAzdi8haP6VU64_8XfXHR8BGpHXubQiowd-ZP6zHxO0=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "ESP32入门练手Top10｜带教程地址",
+        "author": "ChipAI",
+        "likes": "412",
+        "url": "https://www.xiaohongshu.com/search_result/6adee7ca000000001a0254ed?xsec_token=ABY0zh5Sp5QtoPyEZIUI3dSszl4SO4Vqv-DYjLB0bBVg4=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "Codex 余量显示器 基于 ESP32",
+        "author": "wild goose",
+        "likes": "401",
+        "url": "https://www.xiaohongshu.com/search_result/6a0470db000000000701169f?xsec_token=ABQOHz3k_QoikBaZ-5IOaDu_WuU6dmKzyiXEoxP6_4TFw=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "ESP32怎么用啊？",
+        "author": "莫掌门有礼了",
+        "likes": "401",
+        "url": "https://www.xiaohongshu.com/search_result/6ace44280000000015015eaf?xsec_token=ABNwTPUKkOmRB2uPS2bu77tFR5P42cHNBLu65y27IY5Fk=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "用AI鼓捣单片机，我需要做的只有连线了",
+        "author": "AI观果",
+        "likes": "401",
+        "url": "https://www.xiaohongshu.com/search_result/6aae0188000000002a00598d?xsec_token=ABotEq_nHOvbr_-z4WysrDdMecVWbPcRSTV4BaO9E0UPs=&xsec_source=",
+        "strict": false
+      }
+    ],
+    "自动化 / 点击脚本": [
+      {
+        "title": "好用的脚本分享",
+        "author": "tilda",
+        "likes": "2776",
+        "url": "https://www.xiaohongshu.com/search_result/6a8d82cb0000000006013721?xsec_token=AB92fLDVQVChRPFG_2FE0Z1-a4syuDQQWaQYplRIdtxbk=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "我让AI自动化不再烧Token",
+        "author": "二进制章鱼",
+        "likes": "903",
+        "url": "https://www.xiaohongshu.com/search_result/69b21bea000000002800bc3b?xsec_token=AB4AaQSOf8dOMZGS4L3HFJeVohYImzO9TKionWQYT78TA=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "26年终于迎来最合适agent的自动化设备",
+        "author": "L神",
+        "likes": "902",
+        "url": "https://www.xiaohongshu.com/search_result/6aa6bb0a000000002b01276a?xsec_token=ABn4c2GH-ouGlpw5RlUSwuAO4B-HtbmLZJGG7AXADnA-8=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "一些agent浏览器自动化工具的个人评价",
+        "author": "温小乐",
+        "likes": "577",
+        "url": "https://www.xiaohongshu.com/search_result/69c3fea8000000002200c26a?xsec_token=ABrC99bxggzF-PgjQ9lDWxcCXEBpzPK5GXRIwFXizDbjE=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "安卓 | 自动化工具",
+        "author": "造径",
+        "likes": "357",
+        "url": "https://www.xiaohongshu.com/search_result/67cfe875000000000b017fa5?xsec_token=ABjsfPCL167eVYBuyGq5IpQHnrVmPPip__RCjomA-xSdk=&xsec_source=",
+        "strict": true
+      },
+      {
+        "title": "电脑也能自动干活了！自动点击工具 V2.0.1",
+        "author": "派大新",
+        "likes": "322",
+        "url": "https://www.xiaohongshu.com/search_result/6a7c1fc6000000000502b1f5?xsec_token=ABHVEJ3MWPz8V2B6rvs4I63lrtNIV5az-49c3thMdSuko=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "自动点击工具 V2.1.1",
+        "author": "派大新",
+        "likes": "269",
+        "url": "https://www.xiaohongshu.com/search_result/6a9be6930000000026017639?xsec_token=ABPO1WppibBGL0sqbbV-qNJmSrIbgu2cJbAqSxnzkLOeI=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "Arduino实现的屏幕自动点击 暑假电子制作",
+        "author": "全栈系统工程师",
+        "likes": "245",
+        "url": "https://www.xiaohongshu.com/search_result/687b103d000000002001848f?xsec_token=ABgMbx4dDyPXxjQsZa1WXoKw5sk8ISp0Ar5hMp_OFDO4A=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "小瓶 RPA 全自动短信验证码方案",
+        "author": "青花瓷",
+        "likes": "223",
+        "url": "https://www.xiaohongshu.com/search_result/6ae3e833000000001201dfe4?xsec_token=ABFdDEryFWolUebLVCUTaYyg_2a8yDKsEjZ70r6rHBrdI=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "为了省10分钟花了一小时搞了一个脚本",
+        "author": "5CD",
+        "likes": "220",
+        "url": "https://www.xiaohongshu.com/search_result/6a5456fd000000000603017b?xsec_token=ABXsHmOFoWj9ST1rGOPBYrNqlUVNPU0ODYFHFBuiBplcg=&xsec_source=",
+        "strict": false
+      }
+    ],
+    "安卓 Agent / 软件": [
+      {
+        "title": "Operit AI教程系列3：初识界面",
+        "author": "希望",
+        "likes": "1326",
+        "url": "https://www.xiaohongshu.com/search_result/69c55fe5000000002200327a?xsec_token=ABSAViV1hBwk7WDJFg750NrKXaSVwy_Y8d8vvc_riiv0k=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "26年终于迎来最合适agent的自动化设备",
+        "author": "L神",
+        "likes": "902",
+        "url": "https://www.xiaohongshu.com/search_result/6aa6bb0a000000002b01276a?xsec_token=ABn4c2GH-ouGlpw5RlUSwuAO4B-HtbmLZJGG7AXADnA-8=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "operit＋ob组合使用",
+        "author": "vivian",
+        "likes": "853",
+        "url": "https://www.xiaohongshu.com/search_result/6a6b37bd0000000022016024?xsec_token=ABCALyv_GWaIMnD-Uqj-E-RsnvicVTjLHoBa0CEKsYjNg=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "所有个人agent低成本平替",
+        "author": "哈工大AI全栈工程师Peter",
+        "likes": "621",
+        "url": "https://www.xiaohongshu.com/search_result/6ad740f6000000002203fccb?xsec_token=ABkJl_xpw0hByuaM3nZEBqqbFfOo1AX3_OqPfOMgHautE=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "一些agent浏览器自动化工具的个人评价",
+        "author": "温小乐",
+        "likes": "577",
+        "url": "https://www.xiaohongshu.com/search_result/69c3fea8000000002200c26a?xsec_token=ABrC99bxggzF-PgjQ9lDWxcCXEBpzPK5GXRIwFXizDbjE=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "因为 operit 自带的记忆注入太杂了搓了一个",
+        "author": "一雨万古平生明",
+        "likes": "555",
+        "url": "https://www.xiaohongshu.com/search_result/6a380f4400000000170084ad?xsec_token=AByVQm-PyvqoOL2b2ZJQrwu1dNxTERK7eZdMMnzJM4i1A=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "十万人想要的社媒自动推送agent免费开源啦",
+        "author": "朝闻道，夕行之🐱",
+        "likes": "457",
+        "url": "https://www.xiaohongshu.com/search_result/69a933cf000000002603ef45?xsec_token=ABbv7lF_mPadEsL3XC6wbTQBCBwW6zyTogOq0YMWZdWHg=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "手机跑35B大模型，代码开源了！",
+        "author": "冯二虎",
+        "likes": "406",
+        "url": "https://www.xiaohongshu.com/search_result/6ad363d1000000000a01cb82?xsec_token=ABnXPaA1Hb3mKm86nn2ZVD5CNp1BEkeridPCpUGu8i_DY=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "让operit小机接管你的电脑",
+        "author": "卧桐赏星昼⭐🍎",
+        "likes": "371",
+        "url": "https://www.xiaohongshu.com/search_result/6a7d85c40000000025005a6d?xsec_token=AButE6DZIHrKN0-I8VMN0Dd0Oi_EpB_tqWDIajusHlIiU=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "手机 Agent 离好用，还有很长的路要走…",
+        "author": "一泽Eze",
+        "likes": "370",
+        "url": "https://www.xiaohongshu.com/search_result/68b95339000000001b022d2c?xsec_token=ABwUx_ObOI8UrVJPb9Y8_siK9ozp1ma7K1rQsv-szEv5Y=&xsec_source=",
+        "strict": true
+      }
+    ],
+    "ADB / 远程控制": [
+      {
+        "title": "不会激活shizuku的，看这里！！",
+        "author": "源源源源圆圆圆",
+        "likes": "633",
+        "url": "https://www.xiaohongshu.com/search_result/65c6f71c000000002d001052?xsec_token=ABsD2RU1bPSrLF9MbndGMS1KHZD7pTDwEX65lN0Ae1hJY=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "全网最细华为平板不用电脑激活Shizuku教学",
+        "author": "拾一解说（免费超广角）",
+        "likes": "528",
+        "url": "https://www.xiaohongshu.com/search_result/67b25c28000000002a0002b7?xsec_token=ABGleI4ueq6GhINLRk3j722-lqBiBS5hhNUWNV2m9aotQ=&xsec_source=",
+        "strict": true
+      },
+      {
+        "title": "scrcpy-电脑控制手机神器",
+        "author": "壹毅翼.",
+        "likes": "446",
+        "url": "https://www.xiaohongshu.com/search_result/68272030000000002101b302?xsec_token=ABB907V4jxBkO_EA2COtFJBxFy3pT9y5lQoUub3BFmsvc=&xsec_source=",
+        "strict": true
+      },
+      {
+        "title": "安卓玩机adb工具教程速通",
+        "author": "脚本协议开发",
+        "likes": "416",
+        "url": "https://www.xiaohongshu.com/search_result/69720771000000000a033d93?xsec_token=ABtMpkWGPZdHs8eDz2iYzMYSFqmQvn4k6YrgZFGqAEMmY=&xsec_source=",
+        "strict": true
+      },
+      {
+        "title": "小米shizuku设置",
+        "author": "芊芊碎碎念",
+        "likes": "308",
+        "url": "https://www.xiaohongshu.com/search_result/694b8788000000001e038101?xsec_token=AB3HwOB_BqhTS7yRwN6Eyi2yRYEOIdP5d6KkfKhSChGaI=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "［软件推荐10］Shizuku魔改优化版！提升大",
+        "author": "Spark",
+        "likes": "285",
+        "url": "https://www.xiaohongshu.com/search_result/688dfaf8000000002501aff3?xsec_token=ABIuLGqcvpBWPZvRQh-R7UskENLWk8rv5qU30_gaoT9Ts=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "Shizuku治好了小米预装的牛皮癣",
+        "author": "姜戈",
+        "likes": "273",
+        "url": "https://www.xiaohongshu.com/search_result/6aee0983000000002c0038ff?xsec_token=ABXifDiwvI5zPMRjygaUYs941w2557yECQD-hqTpuKHbM=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "无需电脑，硬件激活shizuku的小硬件",
+        "author": "钟泱",
+        "likes": "272",
+        "url": "https://www.xiaohongshu.com/search_result/6aa7c2d1000000002901a9ba?xsec_token=ABNPHL8AMw44uRYkPPDreCT9y81xvlO6QwhyGdTQwlpMQ=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "shizuku配对启动失败常见原因",
+        "author": "👈事后诸葛亮😄",
+        "likes": "201",
+        "url": "https://www.xiaohongshu.com/search_result/69321071000000001e02f0f8?xsec_token=ABUhuzIe0GwlH1Zw3Pq3WpmRfnUSlf_c0o213VnSrCc3o=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "oppo开启adb",
+        "author": "哈欠连连的航海家",
+        "likes": "166",
+        "url": "https://www.xiaohongshu.com/search_result/6a214e20000000003701ea55?xsec_token=ABVem_vOlzYmIcLHx7P1m3Cl71bblQunk3Sq33CgPbZ8s=&xsec_source=",
+        "strict": false
+      }
+    ],
+    "低成本主机 / 旧设备": [
+      {
+        "title": "上手ESP32开发板，极简步骤一二三",
+        "author": "漂流的火锅",
+        "likes": "574",
+        "url": "https://www.xiaohongshu.com/search_result/692d274a000000001e00b7d9?xsec_token=ABlrQ2fpifgHfyG_klt8UJamaf9N485ZQ42ozBSR5ay3E=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "150元的8代小主机hp400g4拆装机及飞牛测试",
+        "author": "西安垃机佬",
+        "likes": "488",
+        "url": "https://www.xiaohongshu.com/search_result/691d8aad000000001e010245?xsec_token=ABo42JvwILHLlBPVqTi1kd2tjm80u8bVHX41ObTsG17i0=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "98元的联想小主机拆装机及飞牛nas体验",
+        "author": "西安垃机佬",
+        "likes": "335",
+        "url": "https://www.xiaohongshu.com/search_result/69204794000000001e008b3f?xsec_token=ABiu8sCr6WWMQ4CBTtdysTBIl-UlX4x3TZGjuo4pVPHtA=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "480元的A4小主机 畅玩网游",
+        "author": "黑皮大星星",
+        "likes": "317",
+        "url": "https://www.xiaohongshu.com/search_result/69f990cc00000000350255e6?xsec_token=ABScMMxVLWg6hzRSLwxVv--MVvPjyZlhczl0pWdWczPi8=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "自己diy nas成本730，n100双网口加7盘位",
+        "author": "智能家居交流",
+        "likes": "312",
+        "url": "https://www.xiaohongshu.com/search_result/68957d470000000025028efc?xsec_token=ABm1ST0fwp6ZqyZzG_15GArGNbgWuPG69XdUuSnPmX-Yo=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "8块钱的ESP32C3开发板买回来自己烧",
+        "author": "听我说是翻车王来了啊",
+        "likes": "235",
+        "url": "https://www.xiaohongshu.com/search_result/68d8be1700000000130071ae?xsec_token=ABnJSdO6dbl3rs5uN1hrceT7vvhs67FVX_U_Sj6Dxd7Ac=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "M710Q联想6-10代小主机测评及飞牛nas体验",
+        "author": "西安垃机佬",
+        "likes": "208",
+        "url": "https://www.xiaohongshu.com/search_result/6926d169000000001e00b530?xsec_token=ABz9W1Y1bZIusq7Eo7WpZ0BLZUG5PbbTA4ID3uk1QPOWU=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "小众飞牛NAS圣体！598元的小主机：LCD屏幕",
+        "author": "Geeks小树",
+        "likes": "198",
+        "url": "https://www.xiaohongshu.com/search_result/6947917b000000000d0378b8?xsec_token=ABa1h9Qtw6gTDBh8SJlyWguqAxIJrdpSIh2mpJ-Kmq6no=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "强烈推荐安卓手机上特别强大的app，Termux",
+        "author": "恒源益智",
+        "likes": "185",
+        "url": "https://www.xiaohongshu.com/search_result/66535f9c000000000f00e469?xsec_token=AB7Gorxg4oA4fkNYsMccNU4bxu_V9x-eDUWRrUoLJbXSo=&xsec_source=",
+        "strict": false
+      },
+      {
+        "title": "戴尔小主机拆装机及飞牛nas体验",
+        "author": "西安垃机佬",
+        "likes": "179",
+        "url": "https://www.xiaohongshu.com/search_result/693060d2000000001e00045e?xsec_token=ABTTBA6_RAUcqr-OYjw-L6aSlsvalMi037-xxft9di1Ns=&xsec_source=",
+        "strict": false
+      }
+    ],
+    "群控 / 成品盒子": [
+      {
+        "title": "多伦多开除一台17寸微星 Vector",
+        "author": "QuarterPounder",
+        "likes": "赞",
+        "url": "https://www.xiaohongshu.com/search_result/6aef9f8f0000000015008e4a?xsec_token=ABn6EJURs8y3iM8Dl3QEBTF-TsjtqxB7SajLiPL6I_8ns=&xsec_source=",
+        "strict": false
+      }
+    ]
+  },
+  "by_keyword": [
+    [
+      "Operit",
+      74
+    ],
+    [
+      "Open-AutoGLM",
+      67
+    ],
+    [
+      "USB HID 安卓",
+      57
+    ],
+    [
+      "AI Agent 控制手机",
+      56
+    ],
+    [
+      "Shizuku 激活 硬件",
+      56
+    ],
+    [
+      "云手机 群控",
+      56
+    ],
+    [
+      "手机 Agent 开源",
+      56
+    ],
+    [
+      "ESP32 模拟键鼠",
+      54
+    ],
+    [
+      "洋垃圾 小主机",
+      54
+    ],
+    [
+      "安卓 自动点击 硬件",
+      53
+    ],
+    [
+      "电视盒子 armbian",
+      53
+    ],
+    [
+      "手机 外接 键鼠",
+      52
+    ],
+    [
+      "联想 M720q 准系统",
+      52
+    ],
+    [
+      "蜗牛星际 二手",
+      51
+    ],
+    [
+      "安卓 Agent",
+      47
+    ],
+    [
+      "安卓 投屏 scrcpy",
+      47
+    ],
+    [
+      "单片机 控制手机",
+      45
+    ],
+    [
+      "ESP32 控制手机",
+      44
+    ],
+    [
+      "手机自动化 脚本",
+      44
+    ],
+    [
+      "ESP32 触摸屏 平板",
+      43
+    ],
+    [
+      "手机 OTG 鼠标",
+      43
+    ],
+    [
+      "瘦客户机 服务器",
+      41
+    ],
+    [
+      "单片机 模拟鼠标",
+      37
+    ],
+    [
+      "工控机 二手 便宜",
+      37
+    ],
+    [
+      "ESP32 iPhone Agent",
+      36
+    ],
+    [
+      "ESP32 控制手机,ESP32 控制手机",
+      36
+    ],
+    [
+      "黑群晖 主机",
+      36
+    ],
+    [
+      "NAS DIY 低成本",
+      33
+    ],
+    [
+      "J4125 软路由",
+      31
+    ],
+    [
+      "工控机 软路由",
+      31
+    ],
+    [
+      "ESP32 安卓 自动化",
+      30
+    ],
+    [
+      "迷你主机 N100 价格",
+      29
+    ],
+    [
+      "二手 服务器 塔式",
+      28
+    ],
+    [
+      "二手 迷你主机 linux",
+      27
+    ],
+    [
+      "星际蜗牛 NAS",
+      23
+    ],
+    [
+      "旧笔记本 服务器",
+      20
+    ],
+    [
+      "飞牛OS 小主机",
+      20
+    ],
+    [
+      "手机自动化 免root",
+      18
+    ],
+    [
+      "adb 控制手机,adb 控制手机",
+      13
+    ],
+    [
+      "戴尔 微型主机 二手",
+      11
+    ],
+    [
+      "ESP32-S3 控制手机",
+      9
+    ],
+    [
+      "adb 控制手机,USB HID 安卓",
+      7
+    ],
+    [
+      "ESP32 蓝牙 鼠标",
+      6
+    ],
+    [
+      "手机自动点击器 硬件",
+      5
+    ],
+    [
+      "ESP32 手机自动化",
+      4
+    ],
+    [
+      "adb 控制手机",
+      4
+    ],
+    [
+      "adb 控制手机,手机自动化 免root",
+      4
+    ],
+    [
+      "ESP32 控制手机,ESP32-S3 控制手机",
+      1
+    ],
+    [
+      "adb 控制手机,AI Agent 控制手机",
+      1
+    ],
+    [
+      "adb 控制手机,ESP32 控制手机",
+      1
+    ],
+    [
+      "adb 控制手机,Open-AutoGLM",
+      1
+    ],
+    [
+      "adb 控制手机,安卓 Agent",
+      1
+    ],
+    [
+      "adb 控制手机,手机自动化 脚本",
+      1
+    ]
+  ],
+  "strict_top": [
+    {
+      "id": "67b25c28000000002a0002b7",
+      "title": "全网最细华为平板不用电脑激活Shizuku教学",
+      "author": "拾一解说（免费超广角）",
+      "likes": "528",
+      "categories": [
+        "ADB / 远程控制"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/67b25c28000000002a0002b7?xsec_token=ABGleI4ueq6GhINLRk3j722-lqBiBS5hhNUWNV2m9aotQ=&xsec_source="
+    },
+    {
+      "id": "68272030000000002101b302",
+      "title": "scrcpy-电脑控制手机神器",
+      "author": "壹毅翼.",
+      "likes": "446",
+      "categories": [
+        "ADB / 远程控制"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/68272030000000002101b302?xsec_token=ABB907V4jxBkO_EA2COtFJBxFy3pT9y5lQoUub3BFmsvc=&xsec_source="
+    },
+    {
+      "id": "69720771000000000a033d93",
+      "title": "安卓玩机adb工具教程速通",
+      "author": "脚本协议开发",
+      "likes": "416",
+      "categories": [
+        "ADB / 远程控制"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/69720771000000000a033d93?xsec_token=ABtMpkWGPZdHs8eDz2iYzMYSFqmQvn4k6YrgZFGqAEMmY=&xsec_source="
+    },
+    {
+      "id": "68b95339000000001b022d2c",
+      "title": "手机 Agent 离好用，还有很长的路要走…",
+      "author": "一泽Eze",
+      "likes": "370",
+      "categories": [
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/68b95339000000001b022d2c?xsec_token=ABwUx_ObOI8UrVJPb9Y8_siK9ozp1ma7K1rQsv-szEv5Y=&xsec_source="
+    },
+    {
+      "id": "67cfe875000000000b017fa5",
+      "title": "安卓 | 自动化工具",
+      "author": "造径",
+      "likes": "357",
+      "categories": [
+        "自动化 / 点击脚本"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/67cfe875000000000b017fa5?xsec_token=ABjsfPCL167eVYBuyGq5IpQHnrVmPPip__RCjomA-xSdk=&xsec_source="
+    },
+    {
+      "id": "6a7e5a3f000000002800629a",
+      "title": "终于可以用手机优雅地无缝接管Agent了",
+      "author": "HWD",
+      "likes": "266",
+      "categories": [
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6a7e5a3f000000002800629a?xsec_token=ABKHBPnXGtiKWde-o_yXJMKRXgs9eEQ_Fq0oLuQI-aJQo=&xsec_source="
+    },
+    {
+      "id": "6ae89629000000003402cd28",
+      "title": "四天五千星的 Mika，把真Agent装进安卓手机",
+      "author": "黄叔硬拆啊",
+      "likes": "188",
+      "categories": [
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6ae89629000000003402cd28?xsec_token=ABnbI_6iThm_T_NHoGqInCd713KF53ukfSCB_WbKORT_Q=&xsec_source="
+    },
+    {
+      "id": "69378935000000001e025eec",
+      "title": "AutoGLM开源：让人人都可构建手机Agent",
+      "author": "智谱",
+      "likes": "172",
+      "categories": [
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/69378935000000001e025eec?xsec_token=ABqxM8Nh-VhzcnA9qJkAEi73w4zMc751QW63qj-Oq9aOs=&xsec_source="
+    },
+    {
+      "id": "6ad2f0d7000000001c01d943",
+      "title": "开源Agent用ESP32接管手机",
+      "author": "极客开源",
+      "likes": "157",
+      "categories": [
+        "ESP32 / HID 路线",
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6ad2f0d7000000001c01d943?xsec_token=ABaqA5MKm3ToNWXrdWyDfePRzCoS0q8pG5jI9bM6OIUtc=&xsec_source="
+    },
+    {
+      "id": "6933406c000000001e0175ce",
+      "title": "Scrcpy投屏软件，在电脑上操作手机",
+      "author": "全经理讲产品",
+      "likes": "138",
+      "categories": [
+        "ADB / 远程控制"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6933406c000000001e0175ce?xsec_token=ABuPW4R0WZE2z6fXDqE1DTlRsKoImkCa4BYP60SSepnbo=&xsec_source="
+    },
+    {
+      "id": "6985d2d40000000015031f88",
+      "title": "一个脚本把ClaudeBot塞进手机！",
+      "author": "泡椒肥汤圆",
+      "likes": "127",
+      "categories": [
+        "自动化 / 点击脚本"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6985d2d40000000015031f88?xsec_token=ABBA2jvSUaS2rcTMNKDGUVj8_vVKflB4PaGmdKOaFOvjs=&xsec_source="
+    },
+    {
+      "id": "6ac1d0c4000000000200e061",
+      "title": "最好用的手机端agent",
+      "author": "瓶颈",
+      "likes": "100",
+      "categories": [
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6ac1d0c4000000000200e061?xsec_token=ABXmn_LJzsltooixBnuTatrL3ZNT0na7fcHI3G5GspYVI=&xsec_source="
+    },
+    {
+      "id": "6ad1f5cb000000000201343f",
+      "title": "esp32烧录llm agent 控制手机下单蜜雪冰城",
+      "author": "妹红",
+      "likes": "98",
+      "categories": [
+        "ESP32 / HID 路线",
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6ad1f5cb000000000201343f?xsec_token=ABv_hBPBFxeNLTHHhVNyY8nw-GxKILhGqou8slsbMhMKY=&xsec_source="
+    },
+    {
+      "id": "6a1a55d80000000035032323",
+      "title": "📱ESP32 蓝牙控制 APP 来了！",
+      "author": "香橙先生",
+      "likes": "88",
+      "categories": [
+        "ESP32 / HID 路线"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6a1a55d80000000035032323?xsec_token=ABpv2kuablgXTRouNvJjBAn0sdg0KpnEt1L-DA36P_izU=&xsec_source="
+    },
+    {
+      "id": "6a68e038000000001c00f6b6",
+      "title": "你想要的 Siri——能在手机运行的 AI Agent",
+      "author": "ChHsich",
+      "likes": "86",
+      "categories": [
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6a68e038000000001c00f6b6?xsec_token=ABAiwCqZPYOCiaNdejJxHJquvLmrUUyOp3BCm6cBeD9oU=&xsec_source="
+    },
+    {
+      "id": "69410254000000001f0095f6",
+      "title": "电脑控制多台手机+ 键鼠操控操作",
+      "author": "科技数码站",
+      "likes": "73",
+      "categories": [
+        "ESP32 / HID 路线"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/69410254000000001f0095f6?xsec_token=AB3lrpB6o87psQ0_NGMt6z9h4RnLnnbHFSjq6kgGmzCN8=&xsec_source="
+    },
+    {
+      "id": "6a89a308000000001801a772",
+      "title": "Antigravity手机远程控制实测",
+      "author": "May",
+      "likes": "72",
+      "categories": [
+        "ADB / 远程控制"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6a89a308000000001801a772?xsec_token=ABe36NNNg5Um1lH2gzlTPYWURm8V6uPMM8V7m94H9dkvQ=&xsec_source="
+    },
+    {
+      "id": "6acd120c000000000b0061b8",
+      "title": "用ESP32让AI可以控制Iphone手机后续",
+      "author": "袁老板讲黑客松（Henry）",
+      "likes": "71",
+      "categories": [
+        "ESP32 / HID 路线"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6acd120c000000000b0061b8?xsec_token=ABzsMJ03S-1jC7kNwudDh7y1lciYHwjZgqOU4hFbY1iUM=&xsec_source="
+    },
+    {
+      "id": "6a67700f000000001302cd3b",
+      "title": "旧手机变身AI Agent状态终端",
+      "author": "硅基玩家Leon",
+      "likes": "69",
+      "categories": [
+        "安卓 Agent / 软件",
+        "低成本主机 / 旧设备"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6a67700f000000001302cd3b?xsec_token=AB13JMGaPY1RUUBMi3d7sJPZmCIee4nkgi6PckGez-ci4=&xsec_source="
+    },
+    {
+      "id": "6aa7aff7000000002a027a6d",
+      "title": "开源！在手机本地执行Agent",
+      "author": "FiniYang | AI工程实战",
+      "likes": "64",
+      "categories": [
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6aa7aff7000000002a027a6d?xsec_token=ABNPHL8AMw44uRYkPPDreCTz0ixg-A6e2JNHq53B3UpdA=&xsec_source="
+    },
+    {
+      "id": "698c04ae000000001600a1b6",
+      "title": "无需电脑的安卓自动化神器",
+      "author": "Github工具拾遗",
+      "likes": "61",
+      "categories": [
+        "自动化 / 点击脚本"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/698c04ae000000001600a1b6?xsec_token=ABchtOZ9T14UVncdNgD7SUqnNDgTpOMxQst2VAjbKC3V4=&xsec_source="
+    },
+    {
+      "id": "6a05900f0000000007026be2",
+      "title": "iPhone 自动化我设了 8 条，现在它比我懂我",
+      "author": "牧童的效率实验室",
+      "likes": "56",
+      "categories": [
+        "自动化 / 点击脚本"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6a05900f0000000007026be2?xsec_token=ABx9R5JYGDC_A48txvo9uim6jB9nDkHAthDoYbxyV_9JM=&xsec_source="
+    },
+    {
+      "id": "6adb142d000000002c012a06",
+      "title": "2013年的旧手机当服务器变废为宝",
+      "author": "猫子肥",
+      "likes": "55",
+      "categories": [
+        "低成本主机 / 旧设备"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6adb142d000000002c012a06?xsec_token=ABAx6rNToDJk4ZeXYLSx4S4jQTAk1QnjH5IT5DhAgbs10=&xsec_source="
+    },
+    {
+      "id": "6948d2da000000001b033031",
+      "title": "AutoGLM手机端自动控制，无需电脑！",
+      "author": "千里不留行",
+      "likes": "54",
+      "categories": [
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6948d2da000000001b033031?xsec_token=ABhC8AYmELav45nnBDNHUcmmPepVO5_5WlQLYU5BL8lqo=&xsec_source="
+    },
+    {
+      "id": "6a823fb00000000006006044",
+      "title": "Agent 可以直接操作你的安卓手机！📱",
+      "author": "挖到宝了AI",
+      "likes": "53",
+      "categories": [
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6a823fb00000000006006044?xsec_token=ABMknQBA9ONiYeeTCoarF_GYgbZWFLO26lQ2yOxDssXg0=&xsec_source="
+    },
+    {
+      "id": "6ae21746000000003501ae4d",
+      "title": "手机远程控制 科大词元工坊",
+      "author": "扶光",
+      "likes": "53",
+      "categories": [
+        "ADB / 远程控制"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6ae21746000000003501ae4d?xsec_token=ABN06FWRwmn75K8z1uMyPH1_XmGtNafOHeoacyjMbhYBw=&xsec_source="
+    },
+    {
+      "id": "6a619bce000000000f00bef3",
+      "title": "安卓变苹果，Shizuku激活教程来了✨",
+      "author": "数码信息差",
+      "likes": "53",
+      "categories": [
+        "ADB / 远程控制"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6a619bce000000000f00bef3?xsec_token=ABe68D395oV_8-nvyGaJH-fEODtvidGN-BD29B3kT-zEQ=&xsec_source="
+    },
+    {
+      "id": "6a4e70e60000000008003e66",
+      "title": "可用键鼠指挥手机",
+      "author": "小薄荷_碳基",
+      "likes": "51",
+      "categories": [
+        "ESP32 / HID 路线"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6a4e70e60000000008003e66?xsec_token=ABC9WFUd8xW4DuVBZgvo7ssnFb0zvsGpld8XHca3X4pIY=&xsec_source="
+    },
+    {
+      "id": "6a892932000000000902f57a",
+      "title": "Android模拟器+真机自动化插件 dsh-android",
+      "author": "FiniYang | AI工程实战",
+      "likes": "49",
+      "categories": [
+        "自动化 / 点击脚本"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6a892932000000000902f57a?xsec_token=ABe36NNNg5Um1lH2gzlTPYWboIjebstN0Xv8H3lkrottU=&xsec_source="
+    },
+    {
+      "id": "6ad9e6cc0000000024039e1a",
+      "title": "Hermes agent 安卓客户端！超丝滑",
+      "author": "浪潮实录",
+      "likes": "46",
+      "categories": [
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6ad9e6cc0000000024039e1a?xsec_token=ABeLrzWzK4V6xLPwaHMV4FqQ8EZFCTE3LYm1JuXRJbcR0=&xsec_source="
+    },
+    {
+      "id": "6acd9d19000000001303e7e9",
+      "title": "展示一下esp32的ios控制能力，贾维斯幼年体",
+      "author": "周瑟夫Joseph",
+      "likes": "45",
+      "categories": [
+        "ESP32 / HID 路线"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6acd9d19000000001303e7e9?xsec_token=ABzsMJ03S-1jC7kNwudDh7yy5HwtbtnBUVuSvTDjRBbSg=&xsec_source="
+    },
+    {
+      "id": "6925314c000000001f00a7f9",
+      "title": "电脑操作安卓手机屏幕镜像QtScrcpy~",
+      "author": "好用斋",
+      "likes": "44",
+      "categories": [
+        "ADB / 远程控制"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6925314c000000001f00a7f9?xsec_token=ABgodedh3SKJx3OueWLkP5KMMsAaGkBbfnCjImdqKoZIY=&xsec_source="
+    },
+    {
+      "id": "6a2128c0000000003502dce1",
+      "title": "ESP32 蓝牙手机 APP 控制项目📱✨",
+      "author": "香橙先生",
+      "likes": "43",
+      "categories": [
+        "ESP32 / HID 路线"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6a2128c0000000003502dce1?xsec_token=ABVem_vOlzYmIcLHx7P1m3CmnZ9XW51iyygmXi0kZQ4BA=&xsec_source="
+    },
+    {
+      "id": "693cc108000000001f00654e",
+      "title": "智谱开源 Open-AutoGLM 免费手机Agent！",
+      "author": "唐斩AI编程",
+      "likes": "41",
+      "categories": [
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/693cc108000000001f00654e?xsec_token=ABs5iJF64hPJgMXgrpaM_AC-A8P175nmDwkIKa1P0gCNU=&xsec_source="
+    },
+    {
+      "id": "6a47f048000000001503f909",
+      "title": "AI写APPUI自动化框架",
+      "author": "枫叶吹雨",
+      "likes": "37",
+      "categories": [
+        "自动化 / 点击脚本"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6a47f048000000001503f909?xsec_token=ABJuRQNlmPhQtuvCfC5Uhl1kTun7PGFdtY67wC8X1P3xk=&xsec_source="
+    },
+    {
+      "id": "6a2d21160000000035032cb0",
+      "title": "Pocket-Agent手机上的口袋agent",
+      "author": "Michale",
+      "likes": "36",
+      "categories": [
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6a2d21160000000035032cb0?xsec_token=ABv4wMHamqhXFvR-fOLCxNUsvo8DzJUOqEXzPRjrt7BFI=&xsec_source="
+    },
+    {
+      "id": "6a2002940000000022025115",
+      "title": "手机上 Coding Agent 管理神器Yep Anywhere",
+      "author": "皮丘尼",
+      "likes": "35",
+      "categories": [
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6a2002940000000022025115?xsec_token=AB4UW_0vVOzN8RGgNRRgjVAwbuhMauT8g48TbfYK8n3f0=&xsec_source="
+    },
+    {
+      "id": "6aec49c9000000001b032b81",
+      "title": "40块钱的ESP32干了AI手机的活，控制iPhone",
+      "author": "导演 Bingo",
+      "likes": "34",
+      "categories": [
+        "ESP32 / HID 路线"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6aec49c9000000001b032b81?xsec_token=ABIORh-2tiKKMhrzEZmSufT1ESqde3jENAdUdZchLnBGw=&xsec_source="
+    },
+    {
+      "id": "6ac7763a0000000014003dee",
+      "title": "iOS限免｜手机当无线键鼠，¥58→0",
+      "author": "平替限免bot",
+      "likes": "33",
+      "categories": [
+        "ESP32 / HID 路线"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6ac7763a0000000014003dee?xsec_token=ABtrzkP2C_ImOkgx2KNxryAarWiyrEgBMzr_rcmlAe1do=&xsec_source="
+    },
+    {
+      "id": "6ad60d620000000028023297",
+      "title": "Agent信息免费推送到手机：鸿蒙手机的福利",
+      "author": "软软学妹ai分享",
+      "likes": "32",
+      "categories": [
+        "安卓 Agent / 软件"
+      ],
+      "url": "https://www.xiaohongshu.com/search_result/6ad60d620000000028023297?xsec_token=ABZJ2KbK2wp02HkhuGW2MTiwNIfQ73BGKmfB6TvawXJ_c=&xsec_source="
+    }
+  ]
+}

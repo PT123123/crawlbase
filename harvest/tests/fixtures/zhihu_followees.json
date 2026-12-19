@@ -1,0 +1,15 @@
+{
+  "status": 200,
+  "url": "https://www.zhihu.com/api/v4/members/test-user/followees",
+  "body": {
+    "paging": {"is_end": true, "totals": 4},
+    "data": [
+      {"type": "people", "url_token": "author-a", "name": "作者甲", "headline": "写代码的"},
+      {"type": "people", "url_token": "author-b", "name": "作者乙"},
+      {"member": {"url_token": "author-a", "name": "重复的作者甲"}},
+      {"url_token": "test-user", "name": "答题者"},
+      {"url_token": "", "name": "没有 token 的人"},
+      {"type": "people", "url_token": "author-c", "name": "作者丙", "headline": ""}
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "tier": 4,
+  "alias": "standard-browser",
+  "name": "标准浏览器自动化",
+  "summary": "Playwright / Selenium / Puppeteer 的默认用法：无头、默认 Chromium、不带任何隐藏手段。开发效率最高，也最容易被识别 —— 它服务的是反爬弱的站点、内部系统与快速原型。",
+  "protocol": "crawlbase/1",
+  "profile": {
+    "human_likeness": 2,
+    "automation": 4,
+    "stealth": "low",
+    "efficiency": "high"
+  },
+  "engines": ["playwright", "selenium", "puppeteer"],
+  "engine_priority": ["playwright", "selenium", "puppeteer"],
+  "actions": {
+    "engines": {"desc": "列出可用引擎与 headless 默认值"},
+    "launch": {"desc": "启动浏览器（默认无头）", "params": {"engine": "auto|playwright|selenium|puppeteer", "headless": "默认 true", "browser": "auto|chrome|edge", "user_data_dir": "可选，持久化目录", "viewport_width": 1280, "viewport_height": 800, "url": "启动后打开"}},
+    "grab": {"desc": "【主入口】启动→打开→抽取 HTML/文本/截图→关闭", "params": {"url": "必填", "wait_until": "load|domcontentloaded|networkidle", "wait_for_selector": "可选", "settle_s": "可选", "links": "true 时顺带抽所有链接", "screenshot": false, "full_page": false, "cookies": false, "fingerprint": false, "preview_chars": 3000}},
+    "batch": {"desc": "批量抓取多个 URL（默认每个 URL 一个独立实例，会话隔离）", "params": {"urls": "字符串数组或 [{url, ...}]", "reuse_session": "true 时复用同一实例", "delay_s": "间隔", "stop_on_error": false}},
+    "fingerprint": {"desc": "读指纹（第四档预期 webdriver=true —— 这是故意的）"},
+    "eval": {"desc": "执行 JS", "params": {"expression": 1, "url": "可选"}},
+    "content": {"desc": "取 HTML", "params": {"selector": "可选"}},
+    "text": {"desc": "取 innerText", "params": {"selector": "可选"}},
+    "screenshot": {"desc": "截图", "params": {"full_page": false, "format": "png|jpeg"}},
+    "pdf": {"desc": "打印 PDF"},
+    "click": {"desc": "点击", "params": {"selector": "或 x/y", "clicks": 1}},
+    "type": {"desc": "输入文本", "params": {"text": 1, "selector": "可选", "clear": false, "delay_ms": 0}},
+    "key": {"desc": "按键", "params": {"keys": "'Ctrl+A'"}},
+    "scroll": {"desc": "滚动", "params": {"delta_y": 0, "selector": "可选"}},
+    "wait_for": {"desc": "等 JS 表达式", "params": {"expression": 1, "timeout_s": 15}},
+    "wait_for_selector": {"desc": "等元素", "params": {"selector": 1, "state": "visible", "timeout_s": 15}},
+    "cookies": {"desc": "读 cookie", "params": {"include_values": false}},
+    "set_cookies": {"desc": "写 cookie", "params": {"cookies": "[...]"}},
+    "storage": {"desc": "localStorage/sessionStorage 读写", "params": {"kind": "local", "action": "dump"}},
+    "viewport": {"desc": "设置视口", "params": {"width": 1, "height": 1}},
+    "frames": {"desc": "列出 frame"},
+    "snapshot": {"desc": "导出会话快照（cookie + storage）"},
+    "save_state": {"desc": "存 storage_state（仅 Playwright 系）", "params": {"state": "文件名.json"}},
+    "sequence": {"desc": "一次调用串多个步骤（与第二/三档同一套词汇）", "params": {"steps": "[{do, ...}]"}},
+    "capabilities": {"desc": "输出本文件"}
+  },
+  "sequence_steps": ["navigate", "open", "eval", "content", "text", "screenshot", "pdf", "click", "type", "key", "scroll", "wait_for", "wait_for_selector", "cookies", "set_cookies", "storage", "sleep", "viewport", "frames", "snapshot"],
+  "global_params": {
+    "engine": "auto 按 playwright > selenium > puppeteer 挑",
+    "headless": "默认 true（第四档就是不打算伪装）",
+    "timeout_s": "默认 30"
+  },
+  "when_to_use": [
+    "测试环境、内部系统、自建站点",
+    "反爬弱的公开站点、快速原型验证",
+    "需要成熟生态（Puppeteer 的 Node 生态、Playwright 的多浏览器）",
+    "页面是 JS 渲染的，且不介意被识别"
+  ],
+  "when_not_to_use": [
+    "目标站点有 Cloudflare / DataDome / Akamai 之类的防护",
+    "需要长期稳定的大规模采集（会被封 IP / 封号）",
+    "任何需要「看起来像真人」的场景 —— 请用第二或第三档"
+  ],
+  "notes": [
+    "第四档的指纹自检**预期会看到 navigator.webdriver=true 与 cdc_ 属性**，这是设计如此，不是 bug。",
+    "批量抓取时默认每个 URL 一个新实例：慢，但会话互不关联。要省时间就开 reuse_session。",
+    "Puppeteer 引擎需要先在 tier4_standard_automation/node 下 npm install。"
+  ]
+}

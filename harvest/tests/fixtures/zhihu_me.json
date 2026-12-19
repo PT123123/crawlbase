@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "url": "https://www.zhihu.com",
+  "body": {
+    "id": "0",
+    "url_token": "test-user",
+    "name": "答题者",
+    "headline": "把网页变成订阅",
+    "avatar_url": "https://pic1.zhimg.com/abc.jpg",
+    "member_type": "people"
+  }
+}

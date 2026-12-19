@@ -1,0 +1,77 @@
+{
+  "tier": 2,
+  "alias": "real-browser",
+  "name": "真实浏览器 + 远程调试复用",
+  "summary": "用你自己日常那套浏览器（真实 profile：字体、扩展、Canvas/WebGL、时区、屏幕、登录态全在），只多开一个调试端口，用 CDP 连接进去操作。没有自动化启动参数、没有临时 profile。",
+  "protocol": "crawlbase/1",
+  "profile": {
+    "human_likeness": 4,
+    "automation": 2,
+    "stealth": "very-high",
+    "efficiency": "low"
+  },
+  "engines": ["cdp", "playwright(over-cdp)"],
+  "actions": {
+    "status": {"desc": "端口上有没有在跑的调试浏览器；有则返回版本与 target 列表", "params": {"port": 9222}},
+    "launch": {"desc": "启动带调试端口的真实浏览器（已开着则复用）", "params": {"port": 9222, "browser": "auto|chrome|edge|brave|vivaldi|opera", "profile_mode": "persistent|clone|system", "profile_directory": "Default", "headless": "false（不建议改）", "extra_args": "不能包含 --enable-automation/--headless/--no-sandbox", "url": "启动后打开的地址", "clone_force": false, "reuse": true, "target_url": "复用已有浏览器时顺带打开的地址"}},
+    "shutdown": {"desc": "优雅关闭调试浏览器（Browser.close）", "params": {"port": 9222, "hard": "true 时按命令行匹配端口强杀"}},
+    "targets": {"desc": "列出所有页面 target"},
+    "open": {"desc": "新开标签页并导航", "params": {"url": 1, "wait_until": "load|domcontentloaded|networkidle|none"}},
+    "activate": {"desc": "把某个标签页切到前台", "params": {"target_id": 1}},
+    "close_tab": {"desc": "关闭标签页", "params": {"target_id": 1}},
+    "navigate": {"desc": "当前页面导航", "params": {"url": 1, "wait_until": "load"}},
+    "eval": {"desc": "执行 JS 表达式并取回值（最强逃生舱）", "params": {"expression": 1, "await_promise": true}},
+    "content": {"desc": "取页面/元素 HTML，可落盘", "params": {"selector": "可选", "outer": true, "max_chars": 200000, "save": true}},
+    "text": {"desc": "取 innerText", "params": {"selector": "可选", "max_chars": 200000}},
+    "screenshot": {"desc": "截图（视口/整页/单个元素）", "params": {"full_page": false, "selector": "可选", "format": "png|jpeg"}},
+    "pdf": {"desc": "打印为 PDF", "params": {"landscape": false}},
+    "frames": {"desc": "列出 iframe 树"},
+    "viewport": {"desc": "设置视口尺寸", "params": {"width": 1, "height": 1, "device_scale_factor": 1.0}},
+    "click": {"desc": "点击（选择器或坐标）", "params": {"selector": "可选", "x": "可选", "y": "可选", "button": "left", "clicks": 1, "mode": "auto|js|mouse"}},
+    "type": {"desc": "输入文本（非 ASCII 自动走 insertText）", "params": {"text": 1, "selector": "可选", "clear": false, "mode": "auto|keys|insertText", "delay_ms": 0}},
+    "key": {"desc": "按键/组合键", "params": {"keys": "'Ctrl+Shift+I' 或 'Enter'"}},
+    "scroll": {"desc": "滚动", "params": {"delta_y": 0, "delta_x": 0, "selector": "可选"}},
+    "wait_for": {"desc": "轮询 JS 表达式直到真值", "params": {"expression": 1, "timeout_s": 15}},
+    "wait_for_selector": {"desc": "等元素出现/可见/消失", "params": {"selector": 1, "state": "attached|visible|hidden|detached", "timeout_s": 15}},
+    "cookies": {"desc": "读取 cookie（含值）", "params": {"urls": "可选", "include_values": true}},
+    "set_cookies": {"desc": "写入 cookie（跨档迁移登录态用）", "params": {"cookies": "[{name,value,domain,path,...}]"}},
+    "storage": {"desc": "localStorage/sessionStorage 读写", "params": {"kind": "local|session", "storage_action": "dump|get|set|remove|clear", "key": "", "value": ""}},
+    "snapshot": {"desc": "把当前真人浏览器的身份（cookie+storage+UA+时区+视口）导出成 JSON，可直接喂给第三/四档", "params": {"snapshot": "文件名.json"}},
+    "fingerprint": {"desc": "打印完整指纹自检（含 webdriver、cdc_ 属性、WebGL、Canvas 哈希）", "params": {}},
+    "sequence": {"desc": "一次调用串多个步骤（共用一个 session，不重复握手）", "params": {"steps": "[{do, ...}]"}},
+    "capabilities": {"desc": "输出本文件"}
+  },
+  "sequence_steps": ["navigate", "open", "eval", "content", "text", "screenshot", "pdf", "click", "type", "key", "scroll", "wait_for", "wait_for_selector", "cookies", "set_cookies", "storage", "fingerprint", "viewport", "frames"],
+  "global_params": {
+    "backend": "cdp（默认，零框架介入）| playwright（Playwright over CDP）",
+    "port": "调试端口，默认 9222",
+    "url_contains": "选中 URL 含该子串的标签页",
+    "title_contains": "选中标题含该子串的标签页",
+    "index": "同类中的第几个，默认 0",
+    "create": "没找到就新建，默认 false",
+    "new_url": "新建标签页的地址",
+    "viewport_width / viewport_height": "本次操作的视口"
+  },
+  "profile_modes": {
+    "persistent": "专用持久化目录（推荐）。首次启动后手动登录一次，之后长期有效。",
+    "clone": "把真实 profile 的状态复制到专用目录，继承现有登录态（跳过锁文件与缓存）。",
+    "system": "直接用真实默认 profile。Chrome/Edge 136+ 会忽略 --remote-debugging-port，通常不可用。"
+  },
+  "when_to_use": [
+    "个人使用 / 内部工具，需要长期登录态",
+    "低频、高价值的抓取（单次拿一个页面/接口）",
+    "需要和「人工操作」在同一环境里交替进行",
+    "希望指纹与日常上网 100% 一致（含扩展与 Canvas/WebGL）"
+  ],
+  "when_not_to_use": [
+    "服务器批量部署（不可能手动维护几百个浏览器窗口）",
+    "高并发（一个浏览器窗口同时只能做一件事）",
+    "无人值守的长跑任务（浏览器被关掉就断了）"
+  ],
+  "safety": [
+    "launch 只加了 --remote-debugging-port / --user-data-dir / --remote-allow-origins，不带任何自动化参数。",
+    "显式拒绝 --enable-automation、--headless、--no-sandbox 等会暴露身份的附加参数。",
+    "profile_mode=clone 只复制状态文件，不动你的真实 profile，也不碰正在被占用的锁文件。",
+    "调试端口只监听 127.0.0.1 —— 不要改成 0.0.0.0，那等于把浏览器控制权公开到局域网。"
+  ]
+}

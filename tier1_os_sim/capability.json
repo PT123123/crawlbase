@@ -1,0 +1,247 @@
+{
+ "tier": 1,
+ "alias": "os-sim",
+ "name": "操作系统级模拟（物理输入 / 屏幕输出）",
+ "summary": "不碰任何浏览器自动化协议，用 Win32 SendInput 直接发真实 OS 输入事件，配截图+图像识别定位。浏览器看到的鼠标轨迹、点击间隔、滚动惯性都是人类级别的。",
+ "protocol": "crawlbase/1",
+ "profile": {
+  "human_likeness": 5,
+  "automation": 1,
+  "stealth": "extremely-high",
+  "efficiency": "extremely-low"
+ },
+ "platform": "windows",
+ "engines": [
+  "native-sendinput",
+  "pyautogui"
+ ],
+ "actions": {
+  "health": {
+   "desc": "自检：平台、视觉后端、DPI 模式、屏幕尺寸、急停键、前台窗口"
+  },
+  "screen_info": {
+   "desc": "虚拟屏/主屏边界、光标位置、DPI 感知模式"
+  },
+  "screenshot": {
+   "desc": "截屏并落盘",
+   "params": {
+    "region": "{left,top,width,height} 可选"
+   }
+  },
+  "move": {
+   "desc": "以人类化曲线移动鼠标",
+   "params": {
+    "x": "必填",
+    "y": "必填",
+    "duration_scale": "0.5=更快"
+   }
+  },
+  "click": {
+   "desc": "移动到落点并点击（落点在元素内高斯散布）",
+   "params": {
+    "x": "必填",
+    "y": "必填",
+    "button": "left|right|middle|x1|x2",
+    "clicks": "1|2",
+    "element_size": "目标尺寸像素，影响散布半径与移动耗时"
+   }
+  },
+  "double_click": {
+   "desc": "双击（含真人级两击间隔）",
+   "params": {
+    "x": 1,
+    "y": 1
+   }
+  },
+  "right_click": {
+   "desc": "右键单击",
+   "params": {
+    "x": 1,
+    "y": 1
+   }
+  },
+  "hover": {
+   "desc": "移动到目标并悬停",
+   "params": {
+    "x": 1,
+    "y": 1,
+    "hold_s": "0.4"
+   }
+  },
+  "drag": {
+   "desc": "拖拽（起点先稳住、中途随机停顿）",
+   "params": {
+    "x1": 1,
+    "y1": 1,
+    "x2": 1,
+    "y2": 1,
+    "button": "left"
+   }
+  },
+  "scroll": {
+   "desc": "拟人惯性滚动（拆成多段带停顿）",
+   "params": {
+    "delta": "格数，负=向下",
+    "horizontal": false,
+    "x": "可选，先移动"
+   }
+  },
+  "type": {
+   "desc": "按人类打字节奏输入文本（支持中文/emoji）",
+   "params": {
+    "text": "必填",
+    "wpm": 62,
+    "typo_prob": 0.012,
+    "human": "false 时直接灌入"
+   }
+  },
+  "key": {
+   "desc": "按组合键",
+   "params": {
+    "keys": "['ctrl','shift','i'] 或 'ctrl+shift+i'"
+   }
+  },
+  "pixel": {
+   "desc": "取某点颜色",
+   "params": {
+    "x": 1,
+    "y": 1
+   }
+  },
+  "locate": {
+   "desc": "在屏幕上做模板匹配定位",
+   "params": {
+    "image": "必填，图片路径或图片名",
+    "confidence": 0.85,
+    "region": "限定搜索区域",
+    "scales": "多尺度列表，如 [1.0,0.9,1.1]",
+    "max_results": 5,
+    "image_dir": "图片搜索目录"
+   }
+  },
+  "wait_for_image": {
+   "desc": "轮询等待图片出现",
+   "params": {
+    "image": 1,
+    "timeout_s": 10,
+    "interval_s": 0.4
+   }
+  },
+  "click_image": {
+   "desc": "定位并点击图片（最常用的一条龙）",
+   "params": {
+    "image": 1,
+    "timeout_s": 10,
+    "confidence": 0.85,
+    "button": "left",
+    "clicks": 1
+   }
+  },
+  "window_list": {
+   "desc": "枚举顶层窗口（hwnd/标题/类名/矩形/PID）",
+   "params": {
+    "title_contains": "过滤",
+    "limit": 50
+   }
+  },
+  "window_focus": {
+   "desc": "激活窗口并返回其客户区矩形（浏览器内容坐标要用这个）",
+   "params": {
+    "title": "标题包含",
+    "class": "类名包含",
+    "pid": 0
+   }
+  },
+  "sleep": {
+   "desc": "等待",
+   "params": {
+    "seconds": 1
+   }
+  },
+  "record": {
+   "desc": "录制真实键鼠操作到 trace 文件（阻塞 N 秒，F12 可提前结束）",
+   "params": {
+    "duration_s": 10,
+    "trace": "文件名.json",
+    "capture_moves": true,
+    "move_min_interval_ms": 12,
+    "record_text": false
+   }
+  },
+  "replay": {
+   "desc": "按原时间线回放 trace",
+   "params": {
+    "trace": "文件名",
+    "events": "也可直接内联事件数组",
+    "speed": 1.0,
+    "max_gap_ms": 2500
+   }
+  },
+  "trace_list": {
+   "desc": "列出已录制的 trace"
+  },
+  "sequence": {
+   "desc": "一次执行一串步骤（推荐给 Agent 的主入口）",
+   "params": {
+    "steps": "[{do, ...}, ...]，单步支持 retry / retry_delay_s / continue_on_error / label"
+   }
+  },
+  "capabilities": {
+   "desc": "输出本文件"
+  },
+  "clipboard_read": {
+   "desc": "读剪贴板纯文本"
+  },
+  "select_all_copy": {
+   "desc": "Ctrl+A 全选 + Ctrl+C 复制 + 读剪贴板（整页文本拿取）",
+   "params": {
+    "gap_s": 0.25,
+    "gap2_s": 0.4
+   }
+  }
+ },
+ "sequence_steps": [
+  "move",
+  "click",
+  "double_click",
+  "right_click",
+  "hover",
+  "drag",
+  "scroll",
+  "type",
+  "key",
+  "sleep",
+  "locate",
+  "wait_for_image",
+  "click_image",
+  "screenshot",
+  "window_focus",
+  "window_list",
+  "pixel"
+ ],
+ "global_params": {
+  "backend": "native（默认，Windows SendInput）| pyautogui",
+  "seed": "随机种子，便于复现轨迹",
+  "element_size": "默认目标尺寸 24px",
+  "abort_check": "是否响应 F12 急停，默认 true",
+  "image_dir": "模板图片目录"
+ },
+ "when_to_use": [
+  "强反爬站点、对自动化检测极严（没有任何 CDP / webdriver 痕迹）",
+  "已经有真人登录态的浏览器，且只需要极少量、低频的操作",
+  "需要操作浏览器之外的原生桌面程序（配合人工走一遍的流程）",
+  "作为其他所有档都失败后的最后兜底"
+ ],
+ "when_not_to_use": [
+  "需要并行 / 批量（一台机器只能模拟一个人）",
+  "需要高频次（速度就是人的速度，慢一个数量级）",
+  "界面会变（图像识别脚本很脆）",
+  "无法接受占用鼠标键盘（会真的抢你的光标）"
+ ],
+ "safety": [
+  "运行期间会真实占用鼠标键盘，请勿同时手动操作。",
+  "默认急停键 F12（可用环境变量 CRAWBASE_ABORT_VK 改为其它虚拟键码）。",
+  "目标若是管理员权限窗口，需以管理员身份运行本程序，否则 SendInput 会被 UIPI 拦掉。",
+  "模板图片放在 tier1_os_sim/images/ 下，用 PNG、只裁目标元素本身。"
+ ]
+}

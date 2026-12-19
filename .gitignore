@@ -1,0 +1,45 @@
+# ---- 环境与产物 ----
+.venv/
+__pycache__/
+*.py[cod]
+.artifacts/
+.state/
+
+# ---- 现场取证：抓取输出（out_state/out_navigate 里有明文 token、userId，绝不入库）----
+out_*.json
+
+# ---- xianyu：采集产物与任务控制状态（关键词、商品明细、control.json）----
+xianyu/data/
+
+# ---- 第一档：模板图片与录制的操作轨迹 ----
+# images/ 里的模板图通常包含界面截图（可能有敏感信息），默认不入库
+tier1_os_sim/images/*
+!tier1_os_sim/images/README.md
+tier1_os_sim/traces/*.json
+tier1_os_sim/ahk/_cmd.txt
+tier1_os_sim/ahk/_result.txt
+
+# ---- 第二档：克隆出来的浏览器 profile（可能含 cookie 与登录态）----
+.state/tier2/
+
+# ---- harvest：运行状态与 RSS 产物 ----
+harvest/state/
+harvest/out/
+
+# ---- 第四档：Node 依赖 ----
+tier4_standard_automation/node/node_modules/
+tier4_standard_automation/node/package-lock.json
+
+# ---- 编辑器 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- 内部工作记忆（含本机绝对路径）----
+.workbuddy/
+
+# ---- 采集运行日志与工具依赖目录（本机产物，不入库）----
+*.err
+.trae/
+.trae-html-share-packages/

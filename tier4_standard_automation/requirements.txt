@@ -1,0 +1,4 @@
+# 第四档：标准浏览器自动化
+playwright>=1.45.0       # 主引擎（Python）
+selenium>=4.20.0         # 备选引擎
+# Puppeteer 走 Node 侧，见 tier4_standard_automation/node/package.json

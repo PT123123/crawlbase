@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小红书 · 调研控制台</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div><p class="eyebrow">LOCAL RESEARCH CONSOLE</p><h1>小红书 · 调研控制台</h1><p class="muted">采集进度、评论关系与历史证据，集中在这里。</p></div><button id="refresh">刷新证据库</button></header>
+<section class="collector" aria-label="采集控制面板">
+  <div class="job-state">
+    <div class="section-heading"><h2>采集进程</h2><span id="job-status" class="status-badge" role="status">正在连接</span></div>
+    <p id="job-phase">正在读取采集状态…</p>
+    <progress id="job-progress" max="100" aria-label="笔记采集进度"></progress>
+    <div id="job-counts" class="job-counts"></div>
+    <p id="job-note" class="muted"></p>
+    <div id="queue-box" hidden>
+      <div class="section-heading"><h3>关键词队列</h3><span class="muted">改动从下一批搜索生效</span></div>
+      <div id="queue-chips" class="queue-chips"></div>
+      <form id="queue-add" class="search-row"><input id="queue-new" placeholder="添加关键词" maxlength="200" required><button type="submit">添加</button></form>
+    </div>
+    <div class="job-buttons"><button id="pause" disabled>暂停</button><button id="resume" disabled>继续</button><button id="stop" class="danger" disabled>停止本轮</button></div>
+    <p class="muted">暂停和停止在当前操作结束后生效，已取得的数据会保存。</p>
+    <p id="gate" class="gate"></p><p id="control-message" role="status"></p>
+  </div>
+  <form id="collect-form">
+    <div class="section-heading"><h2>开始调研</h2><span class="muted">仅图文 · 第 2 档</span></div>
+    <label for="collect-query">关键词 / 笔记完整链接</label><input id="collect-query" placeholder="例如：某类商品 加 推荐关键词，或笔记完整链接" required maxlength="1000">
+    <label for="research-goal">判断相关性的研究目标</label><textarea id="research-goal" rows="3" maxlength="2000" required placeholder="本次调研要判断相关性的目标，例如：选择某价位段的某类工具，重点比较型号、真实优缺点、整套费用与配件配套。"></textarea>
+    <label for="collect-action">采集方式</label><select id="collect-action"><option value="research">搜索 + 正文 + 评论</option><option value="search">只搜索图文笔记</option><option value="note">读取当前卡片中的单篇图文</option></select>
+    <label><input id="continuous" type="checkbox" checked> 持续采集，直到手动停止</label>
+    <div id="queue-editor">
+      <label for="collect-queries">关键词队列（每行一个，按队列轮换搜索）</label>
+      <textarea id="collect-queries" rows="4" placeholder="每行一个关键词；留空则只用上面的关键词">电烙铁 推荐</textarea>
+      <p class="muted">启动前在这里确认全部关键词，不相关的直接删掉那一行。</p>
+    </div>
+    <p class="muted">每批跳过已采完的笔记；无新增时等待后继续。登录失效或风控会停止。</p>
+    <details class="settings"><summary>每批采集数量与展开设置</summary><div class="settings-grid">
+      <label>笔记上限<input id="limit-notes" type="number" min="1" max="5" value="5" required></label>
+      <label>每篇评论上限<input id="limit-comments" type="number" min="1" max="50" value="20" required></label>
+      <label>每篇滚动次数<input id="limit-scrolls" type="number" min="0" max="3" value="2" required></label>
+      <label>每篇展开次数<input id="limit-expand" type="number" min="0" max="5" value="3" required></label>
+    </div><p class="muted">达到上限即停止对应操作；展开设为 0 可关闭。视频默认跳过。</p></details>
+    <button id="start" class="primary" disabled>开始采集</button>
+    <div class="login-buttons"><button type="button" id="check-login">检查登录</button><button type="button" id="open-login">打开登录页</button></div>
+  </form>
+  <details class="job-log"><summary>最近操作日志 <span id="heartbeat" class="muted"></span></summary><ol id="job-logs"></ol></details>
+  <details class="job-log" open><summary>最近相关性判断 · 标题决定点击，正文决定采评论</summary><p class="muted">判断基于研究目标；不确定时保留。模型不可用会明确标记，判断结果与理由保存在 SQLite。</p><ol id="relevance-log"></ol></details>
+  <details class="job-log" id="perf-panel" open><summary>各步骤耗时统计 <a href="/perf">图表视图 →</a> <span id="perf-meta" class="muted">窗口统计中…</span></summary>
+    <p class="muted">每个接口只保留最近 N 条请求的窗口统计（非历史累计），「└」行是接口内部步骤；服务重启或窗口滑出后旧样本不再计入。</p>
+    <div class="perf-scroll"><table id="perf-table"><thead><tr><th>接口 / 步骤</th><th>样本</th><th>最近 ms</th><th>平均</th><th>p50</th><th>p95</th><th>最大</th><th>响应大小</th><th>错误</th></tr></thead><tbody></tbody></table></div>
+  </details>
+</section>
+<section id="stats" aria-label="数据库概览"></section>
+<main><aside><form id="search"><label for="query">搜索笔记、作者或调研关键词</label><div class="search-row"><input id="query" placeholder="例如：电烙铁"><button>搜索</button></div></form><p class="muted" id="list-status" role="status"></p><nav id="notes" aria-label="笔记列表"></nav><button id="more" hidden>加载更多笔记</button></aside>
+<article id="detail"><p class="empty">从左侧选择一篇笔记，查看正文和讨论。</p></article></main>
+<footer>SQLite 本地证据 · 未知关系单独列出 · 保留采集历史，不按昵称或排列位置推断回复对象</footer>
+<script src="/app.js"></script><script src="/control.js"></script><script src="/perf.js"></script></body></html>

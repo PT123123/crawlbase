@@ -1,0 +1,9 @@
+# 第一档：OS 级输入模拟
+# 说明：核心输入走 ctypes SendInput（零依赖、真 OS 事件）。
+#       下面这些只是「增强后端」，缺任何一个都不影响基础能力。
+pyautogui>=0.9.54        # 备选后端（跨平台）
+pynput>=1.7.7            # 全局键鼠录制（replay record 用）
+opencv-python>=4.10.0    # 模板匹配视觉定位（缺失时退化到纯 numpy 互相关）
+numpy>=1.26.0
+Pillow>=10.0.0           # 截图
+psutil>=5.9.0            # 进程/窗口定位

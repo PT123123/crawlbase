@@ -1,0 +1,68 @@
+{
+  "tier": 3,
+  "alias": "stealth-browser",
+  "name": "深度伪装的自动化浏览器",
+  "summary": "程序自动启动浏览器，但用打过补丁的驱动/浏览器分支把常见自动化特征抹掉：去掉 --enable-automation、藏 navigator.webdriver、清理 cdc_ 属性、对齐 WebGL/Canvas/时区/字体，并优先使用系统里已装的真实 Chrome/Edge。",
+  "protocol": "crawlbase/1",
+  "profile": {
+    "human_likeness": 3,
+    "automation": 3,
+    "stealth": "medium",
+    "efficiency": "medium"
+  },
+  "engines": ["patchright", "nodriver", "seleniumbase", "camoufox", "playwright(+stealth_js)"],
+  "engine_priority": ["patchright", "nodriver", "seleniumbase", "camoufox", "playwright"],
+  "actions": {
+    "engines": {"desc": "列出本机可用引擎、自动选择结果、系统浏览器、自带 Chromium 路径"},
+    "launch": {"desc": "启动一个伪装浏览器（进程内保留，供同一请求的后续动作使用）", "params": {"engine": "auto|patchright|nodriver|seleniumbase|camoufox|playwright", "headless": "false（强烈建议保持有头）", "browser": "auto|chrome|edge|brave", "executable_path": "直接指定二进制", "user_data_dir": "持久化 profile 目录（保留登录态）", "proxy": "http://user:pass@host:port", "args": "额外启动参数", "url": "启动后打开"}},
+    "grab": {"desc": "【主入口】启动→打开→抽取 HTML/文本/截图→指纹自检→关闭，一次调用返回完整结果", "params": {"url": "必填", "engine": "同上", "wait_until": "load|domcontentloaded|networkidle", "wait_for_selector": "可选，等元素出现", "settle_s": "加载后再等几秒", "preview_chars": 3000, "screenshot": true, "cookies": false, "cookie_values": false}},
+    "check": {"desc": "指纹自检：打开检测页并返回指纹+截图+挑战页判定", "params": {"url": "默认 creepjs", "settle_s": 3}},
+    "fingerprint": {"desc": "只读指纹（UA/webdriver/插件/WebGL/时区/自动化残留属性）"},
+    "eval": {"desc": "执行 JS", "params": {"expression": 1, "url": "可选"}},
+    "content": {"desc": "取 HTML", "params": {"selector": "可选"}},
+    "text": {"desc": "取 innerText", "params": {"selector": "可选"}},
+    "screenshot": {"desc": "截图", "params": {"full_page": false, "selector": "可选", "format": "png"}},
+    "pdf": {"desc": "打印 PDF（SeleniumBase 引擎不支持）"},
+    "click": {"desc": "点击", "params": {"selector": "或 x/y", "clicks": 1, "mode": "auto|js|mouse"}},
+    "type": {"desc": "输入文本", "params": {"text": 1, "selector": "可选", "clear": false}},
+    "key": {"desc": "按键组合", "params": {"keys": "'Ctrl+Enter'"}},
+    "scroll": {"desc": "滚动", "params": {"delta_y": 0, "selector": "可选"}},
+    "wait_for": {"desc": "等 JS 表达式为真", "params": {"expression": 1, "timeout_s": 15}},
+    "wait_for_selector": {"desc": "等元素状态", "params": {"selector": 1, "state": "visible", "timeout_s": 15}},
+    "cookies": {"desc": "读 cookie", "params": {"include_values": false}},
+    "set_cookies": {"desc": "写 cookie（跨档迁移登录态）", "params": {"cookies": "[...]"}},
+    "storage": {"desc": "localStorage/sessionStorage 读写", "params": {"kind": "local", "action": "dump|get|set|remove|clear"}},
+    "viewport": {"desc": "设置视口", "params": {"width": 1, "height": 1}},
+    "frames": {"desc": "列出 frame"},
+    "save_state": {"desc": "把登录态存成 storage_state JSON，之后用 storage_state 参数直接复用", "params": {"state": "文件名.json", "url": "可选，先打开该页"}},
+    "wait_for_human": {"desc": "停在页面上等人工完成登录/验证码（阻塞）", "params": {"url": "可选", "until_expression": "可选，完成判据", "ready_file": "可选，出现该文件即继续", "timeout_s_human": 300, "save_state_after": true}},
+    "sequence": {"desc": "一次调用串多个步骤（与第二/四档同一套词汇）", "params": {"steps": "[{do, ...}]"}},
+    "capabilities": {"desc": "输出本文件"}
+  },
+  "sequence_steps": ["navigate", "open", "eval", "content", "text", "screenshot", "pdf", "click", "type", "key", "scroll", "wait_for", "wait_for_selector", "cookies", "set_cookies", "storage", "sleep", "viewport", "frames", "snapshot"],
+  "global_params": {
+    "engine": "auto 会按 patchright > nodriver > seleniumbase > camoufox > playwright 的顺序挑",
+    "headless": "默认 false —— 无头本身就是一个强特征，第三档不建议开",
+    "browser / executable_path": "优先用系统真实浏览器；都不给则用框架自带的 Chromium",
+    "user_data_dir": "指定则走持久化 context，保留 cookie / 扩展 / localStorage",
+    "proxy": "支持 http/https/socks5",
+    "locale / timezone_id / user_agent / color_scheme": "指纹一致性参数",
+    "timeout_s": "默认 30"
+  },
+  "when_to_use": [
+    "中等规模、需要 JS 渲染的页面",
+    "服务端无人值守部署（能自动启动、自动关闭）",
+    "目标站点会检测 navigator.webdriver / cdc_ 属性 / CDP 泄漏",
+    "需要并发多个实例"
+  ],
+  "when_not_to_use": [
+    "Cloudflare Bot Management 这类做行为分析的（还是会被看出来）",
+    "必须与「真人日常浏览器」完全同一套指纹与登录态（用第二档）",
+    "极少量但价值极高的目标（用第一档更稳）"
+  ],
+  "notes": [
+    "伪装是「降低被发现概率」，不是「不被发现」。真被挑战页挡住时，正解是换档或加代理，不是继续加补丁。",
+    "patchright 本身已处理 CDP 泄漏，所以默认不再叠 JS 补丁（叠了反而可能制造新特征）。",
+    "camoufox 是 Firefox 分支，体积大，需要单独 python -m camoufox fetch。"
+  ]
+}

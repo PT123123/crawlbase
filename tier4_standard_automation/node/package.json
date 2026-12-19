@@ -1,0 +1,18 @@
+{
+  "name": "crawlbase-tier4-puppeteer",
+  "private": true,
+  "version": "1.0.0",
+  "description": "第四档的 Node 侧驱动：常驻 Puppeteer 进程，用 JSON Lines 与 Python 侧通信",
+  "type": "commonjs",
+  "main": "puppeteer_runner.js",
+  "scripts": {
+    "install:cn": "npm install --registry=https://registry.npmmirror.com",
+    "start": "node puppeteer_runner.js"
+  },
+  "dependencies": {
+    "puppeteer": "^23.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

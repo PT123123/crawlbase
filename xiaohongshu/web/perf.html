@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>耗时统计 · 小红书调研控制台</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div><p class="eyebrow">PERFORMANCE</p><h1>各步骤耗时统计</h1><p class="muted" id="perf-meta">窗口统计中…</p></div>
+<div><button id="pause-refresh" type="button">暂停刷新</button><a class="button-link" href="/">← 返回控制台</a></div></header>
+<section class="perf-page">
+  <h2>请求总耗时折线 <span class="muted">每接口最近 <span id="win-n">—</span> 条样本 · 点图例可隐藏/显示</span></h2>
+  <div id="legend" class="legend" role="group" aria-label="接口图例"></div>
+  <figure id="chart-total" class="chart" aria-label="各接口请求总耗时趋势图"></figure>
+  <h2>内部步骤耗时条形 <span class="muted">浅色为平均、深色为 p95 的同比例对比</span></h2>
+  <label for="endpoint-pick">选择接口</label><select id="endpoint-pick"></select>
+  <figure id="chart-steps" class="chart" aria-label="所选接口内部步骤耗时对比图"></figure>
+  <p class="muted">窗口统计只含最近 N 条请求，随新请求滑动；服务重启后清零。采集进程的开启与暂停在控制台主页操作，本页只做观测。</p>
+</section>
+<script src="/perf_charts.js"></script></body></html>

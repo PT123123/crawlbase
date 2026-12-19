@@ -1,0 +1,29 @@
+{
+  "status": 200,
+  "url": "https://www.zhihu.com/people/test-user/posts",
+  "title": "答题者的知乎",
+  "body": {
+    "data": [
+      {
+        "id": 5566778899,
+        "type": "answer",
+        "title": "如何评价爬虫这种行为？",
+        "excerpt": "这个问题要从法律和伦理两个层面看……",
+        "created_time": 1727222400,
+        "updated_time": 1727308800,
+        "voteup_count": 233,
+        "question": {"id": 123456789, "title": "如何评价爬虫这种行为？"},
+        "url": "/api/v4/answers/5566778899/detail"
+      },
+      {
+        "id": 5566778800,
+        "type": "answer",
+        "title": "RSS 还有人用吗？",
+        "excerpt": "RSS 是最被低估的协议。",
+        "created_time": 1727315200,
+        "question": {"id": 987654321, "title": "RSS 还有人用吗？"}
+      }
+    ],
+    "paging": {"is_end": false, "next": "/api/v4/members/test-user/answers?offset=20"}
+  }
+}

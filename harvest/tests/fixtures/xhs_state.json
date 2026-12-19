@@ -1,0 +1,16 @@
+{
+  "items": [
+    {"id": "6612345678901234", "title": "第一篇笔记标题", "type": "normal",
+     "time": 1727222400000, "cover": "https://sns-img.xhscdn.com/abc.jpg",
+     "user": "博主甲", "xsec": "XCtoken123", "likes": "1024"},
+    {"id": "6698765432109876", "title": "视频笔记", "type": "video",
+     "time": 1727308800000, "cover": "https://sns-img.xhscdn.com/def.jpg",
+     "user": "博主甲", "xsec": null, "likes": null},
+    {"id": "6698765432109876", "title": "重复的应该去重", "type": "video",
+     "time": 1727308800000, "cover": null, "user": null, "xsec": null, "likes": null},
+    {"id": "6811223344556677", "title": "没有时间的笔记", "type": "normal", "time": null,
+     "cover": null, "user": null, "xsec": null, "likes": null}
+  ],
+  "url": "https://www.xiaohongshu.com/user/profile/testuser",
+  "title": "博主甲的小红书"
+}

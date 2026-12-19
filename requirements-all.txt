@@ -1,0 +1,8 @@
+# crawlbase 一揽子依赖
+# 想一次装齐所有档就用它；也可以按档装各自的 requirements.txt。
+-r tier5_protocol/requirements.txt
+-r tier2_real_browser_cdp/requirements.txt
+-r tier4_standard_automation/requirements.txt
+-r tier1_os_sim/requirements.txt
+-r tier3_stealth_browser/requirements.txt
+-r harvest/requirements.txt

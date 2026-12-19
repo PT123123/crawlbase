@@ -1,0 +1,54 @@
+{
+  "_说明": "harvest 的 feed 配置。target.id 还是占位符的 feed 会自动视为未启用；填好真实 id 并把 enabled 设为 true 后才会被 run 采集。",
+  "_target_id_取法": {
+    "xiaohongshu": "打开该用户主页，URL https://www.xiaohongshu.com/user/profile/<这串就是 id>",
+    "zhihu": "打开该用户主页，URL https://www.zhihu.com/people/<这串就是 id>（注意是 url_token，不是数字 id）",
+    "twitter": "handle，不带 @，如 elonmusk"
+  },
+  "browser": "auto",
+  "port": 9222,
+  "serve_port": 8099,
+  "_serve_base_url_说明": "RSS/OPML/二维码里的地址用这一项拼。auto = 每次发布产物时探测本机局域网 IPv4（手机同 WiFi 扫码就靠它）；也可写 192.168.1.23、或整条 http://host:port（反代/域名/Tailscale）。只有本机自测才写 127.0.0.1。环境变量 HARVEST_BASE_URL 可临时覆盖。",
+  "serve_base_url": "auto",
+  "limits": {
+    "min_run_interval_s": 14400,
+    "daily_cap": 4,
+    "max_items_per_run": 20,
+    "keep_items": 50,
+    "cooldown_after_block_s": 21600,
+    "max_blocks_per_day": 2,
+    "step_delay_s": [3, 8]
+  },
+  "feeds": [
+    {
+      "id": "xhs-example",
+      "platform": "xiaohongshu",
+      "target": { "type": "user", "id": "your-user-id-here" },
+      "format": "rss",
+      "enabled": false,
+      "title": "小红书 · 某用户",
+      "link": "https://www.xiaohongshu.com/user/profile/your-user-id-here",
+      "description": "该用户的小红书笔记更新"
+    },
+    {
+      "id": "zhihu-example",
+      "platform": "zhihu",
+      "target": { "type": "user", "id": "your-url-token-here" },
+      "format": "rss",
+      "enabled": false,
+      "title": "知乎 · 某用户",
+      "link": "https://www.zhihu.com/people/your-url-token-here",
+      "description": "该用户的知乎回答更新"
+    },
+    {
+      "id": "twitter-example",
+      "platform": "twitter",
+      "target": { "type": "user", "id": "your-handle-here" },
+      "format": "rss",
+      "enabled": false,
+      "title": "X · 某用户",
+      "link": "https://x.com/your-handle-here",
+      "description": "该用户的推文更新"
+    }
+  ]
+}
